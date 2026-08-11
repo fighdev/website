@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="figh">
-  <!-- A weave: warp threads crossed by one weft pass. -->
-  <rect width="32" height="32" rx="6" fill="#8a5a1f"/>
-  <g stroke="#fffdf9" stroke-width="2.4" stroke-linecap="round">
+  <!-- A weave: warp threads crossed by one weft pass, in terminal amber. -->
+  <rect width="32" height="32" rx="6" fill="#14120c"/>
+  <g stroke="#ffb454" stroke-width="2.4" stroke-linecap="round">
     <path d="M9 6v20M16 6v20M23 6v20"/>
     <path d="M5 16h22" stroke-width="3.4"/>
   </g>
