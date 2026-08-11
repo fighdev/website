@@ -1,0 +1,168 @@
+/* 🤖 figh.dev stylesheet — one page, no build step, no JavaScript.
+   The page is set as a manual page: FIGH(5), File Formats Manual.
+   Dark scheme is a phosphor terminal; light scheme is the printed manual. */
+
+:root {
+  /* printed manual (light) */
+  --bg: #f7f3ea;
+  --ink: #26221a;
+  --muted: #6d6555;
+  --accent: #8a5a1f;          /* amber, as ink */
+  --accent-bright: #6f4715;
+  --rule: #e4dcc9;
+  --code-bg: #efe8d6;
+  --syn-dir: #8a5a1f;         /* figh directives + keywords */
+  --syn-str: #4e6b2f;         /* string literals */
+  --syn-interp: #6f4715;      /* {{ }} */
+  --syn-dim: #6d6555;         /* host HTML, dimmed on purpose */
+  --max: 86ch;
+  --mono: "Berkeley Mono", "JetBrains Mono", "Cascadia Code", ui-monospace,
+          SFMono-Regular, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    /* phosphor terminal (dark) */
+    --bg: #14120c;
+    --ink: #e6ddc6;
+    --muted: #8f8672;
+    --accent: #ffb454;
+    --accent-bright: #ffcf8a;
+    --rule: #2a261c;
+    --code-bg: #1b1810;
+    --syn-dir: #ffb454;
+    --syn-str: #a8c97a;
+    --syn-interp: #ffcf8a;
+    --syn-dim: #8f8672;
+  }
+}
+
+* { box-sizing: border-box; margin: 0; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--mono);
+  font-size: 0.95rem;
+  line-height: 1.65;
+  padding: 0 1.25rem;
+}
+main, header.man-head, footer.man-foot { max-width: var(--max); margin: 0 auto; }
+::selection { background: var(--accent); color: var(--bg); }
+
+/* ------------------------------------------------ man page frame */
+header.man-head {
+  display: flex; justify-content: space-between; gap: 1rem;
+  color: var(--muted); padding: 1.5rem 0 0;
+}
+header.man-head .center { text-align: center; }
+@media (max-width: 40rem) {
+  /* A 45-column terminal drops the right-hand title, like man itself. */
+  header.man-head > span:last-child, footer.man-foot > span:first-child { display: none; }
+}
+footer.man-foot {
+  display: flex; justify-content: space-between; gap: 1rem;
+  color: var(--muted); padding: 2.5rem 0 3rem;
+  border-top: 1px solid var(--rule); margin-top: 3rem;
+}
+.cursor {
+  display: inline-block; width: 0.6em; height: 1.1em;
+  background: var(--accent); vertical-align: text-bottom;
+  animation: blink 1.2s steps(1) infinite;
+}
+@keyframes blink { 50% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .cursor { animation: none; } }
+
+/* ------------------------------------------------ sections */
+section { padding: 2rem 0 0; }
+h2 {
+  font-size: 0.95rem; font-weight: 700;
+  letter-spacing: 0.05em; margin-bottom: 0.9rem;
+}
+h2 a { color: inherit; text-decoration: none; }
+h2 a:hover::after { content: " #"; color: var(--muted); }
+.sect { padding-left: 3ch; }
+@media (max-width: 40rem) { .sect { padding-left: 0; } }
+.sect > p, .sect > pre, .sect > table, .sect > ul, .sect > ol { margin-bottom: 1rem; }
+
+#name h1 {
+  font-size: clamp(1.05rem, 3.5vw, 1.45rem);
+  font-weight: 700; line-height: 1.4; letter-spacing: 0;
+}
+#name h1 .self { color: var(--accent); }
+#name .aside { color: var(--muted); margin-top: 0.35rem; }
+
+.note { color: var(--muted); }
+strong { font-weight: 700; }
+em { font-style: italic; }
+
+a { color: var(--accent); text-underline-offset: 3px; text-decoration-thickness: 1px; }
+a:hover { color: var(--accent-bright); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 2px; }
+
+/* ------------------------------------------------ contents */
+nav.toc ol {
+  list-style: none; padding: 0;
+  columns: 2; column-gap: 3ch;
+}
+@media (max-width: 40rem) { nav.toc ol { columns: 1; } }
+nav.toc li { break-inside: avoid; }
+nav.toc a { text-decoration: none; }
+nav.toc a:hover { text-decoration: underline; }
+nav.toc .n { color: var(--muted); }
+
+/* ------------------------------------------------ code */
+pre {
+  background: var(--code-bg);
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  overflow-x: auto;
+  padding: 1rem 1.25rem;
+  line-height: 1.55;
+  scrollbar-width: thin;
+  scrollbar-color: var(--accent) var(--code-bg);
+}
+code { font-family: var(--mono); font-size: 0.9em; }
+pre code { font-size: 0.875rem; }
+p code, li code, dt code, td code, dd code {
+  background: var(--code-bg);
+  border: 1px solid var(--rule);
+  border-radius: 3px;
+  padding: 0.05em 0.3em;
+}
+dt code { border: 0; background: none; padding: 0; }
+
+/* Syntax: figh constructs are lit; the host's HTML is dimmed.
+   That contrast is the point — figh never parses your markup. */
+.k  { color: var(--syn-dir); font-weight: 700; }   /* directives, keywords */
+.s  { color: var(--syn-str); }                     /* string literals */
+.i  { color: var(--syn-interp); }                  /* {{ interpolation }} */
+.c  { color: var(--muted); font-style: italic; }   /* comments */
+.h  { color: var(--syn-dim); }                     /* host HTML, untouched */
+.err { color: var(--accent); }
+
+/* ------------------------------------------------ definition lists */
+dl { margin-bottom: 1rem; }
+dt { margin-top: 1.1rem; }
+dt code, dt { color: var(--accent); font-weight: 700; }
+dd { margin-left: 3ch; }
+dd > p, dd > pre { margin-bottom: 0.75rem; }
+dd .note { display: block; }
+@media (max-width: 40rem) { dd { margin-left: 1.5ch; } }
+
+/* ------------------------------------------------ tables */
+table { border-collapse: collapse; width: 100%; }
+th, td {
+  border: 1px solid var(--rule);
+  padding: 0.35rem 0.8rem;
+  text-align: left; vertical-align: top;
+}
+th { font-weight: 700; }
+.tbl-wrap { overflow-x: auto; margin-bottom: 1rem; }
+
+/* ------------------------------------------------ lists */
+.sect ul, .sect ol { padding-left: 2.5ch; }
+.sect li { margin-bottom: 0.35rem; }
+.sect li::marker { color: var(--muted); }
