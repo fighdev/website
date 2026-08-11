@@ -282,9 +282,13 @@ primary := string | int | <span class="k">"true"</span> | <span class="k">"false
       what you may not do is print nothing.</li>
       <li><strong><code>| filter</code></strong> applies a
       <a href="#filters">filter</a>; arguments follow a colon, separated by
-      commas. Filters bind tighter than comparison, so
-      <code>tickets | size &gt; 3</code> reads as
-      <code>(tickets | size) &gt; 3</code>.</li>
+      commas, and parse at full expression level, so
+      <code>'x' | if: a and b</code> reads the argument as
+      <code>(a and b)</code>. Filters bind tighter than comparison:
+      <code>tickets | size &gt; 3</code> is
+      <code>(tickets | size) &gt; 3</code>. A second pipe after an argument
+      binds into the argument, not the result — parenthesize for the other
+      reading.</li>
     </ul>
     <p><strong>Absent on purpose</strong>, each for a reason worth stating:</p>
     <ul>
@@ -307,7 +311,7 @@ primary := string | int | <span class="k">"true"</span> | <span class="k">"false
 <section id="filters">
   <h2><a href="#filters">FILTERS</a></h2>
   <div class="sect">
-    <p>Fourteen filters: a fixed allowlist of pure formatting functions.
+    <p>Fifteen filters: a fixed allowlist of pure formatting functions.
     There is no way for a host to register one and no way for a template to
     define one. Everything locale-aware is formatted from shipped data tables
     by integer arithmetic: <em>neither runtime may consult its
@@ -341,6 +345,24 @@ primary := string | int | <span class="k">"true"</span> | <span class="k">"false
       <dd><p>The fallback when a value is missing or falsy, and the only
       filter that accepts nothing, by definition; it exists to turn an absent
       field into something printable.</p></dd>
+
+      <dt><code>'text' | if: condition</code></dt>
+      <dd>
+        <p>Emits the text when the condition is truthy — by figh's
+        <a href="#values">own truthiness table</a>, so <code>0</code>,
+        <code>''</code>, an empty list and a missing field are all falsy — and
+        nothing otherwise, through normal escaping. Built for conditional
+        attributes inside a tag; a false condition leaves a harmless extra
+        space.</p>
+<pre><code><span class="h">&lt;x-row </span><span class="i">{{ 'sold-out' | if: t.sold_out }}</span><span class="h">&gt;</span>   <span class="c">true  → &lt;x-row sold-out&gt;</span>
+                                       <span class="c">false → &lt;x-row &gt;</span></code></pre>
+        <p>The value before <code>| if:</code> must be a string literal,
+        checked when the template compiles (error code
+        <code>if-needs-literal</code>). Same mechanism and reason as
+        <code>&lt;figh-include&gt;</code>'s literal <code>src</code>: what can
+        sit in attribute position is the author's choice, fixed at compile —
+        never data's.</p>
+      </dd>
 
       <dt><code>v | size</code></dt>
       <dd><p>Items in a list, characters in text (counted in runes, the only

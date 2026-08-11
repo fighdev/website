@@ -24,7 +24,7 @@ Primary actions: read the manual, visit the repo.
 
 - figh runs in production at Tito; it is **not yet an installable
   dependency** — extraction is in progress. Never imply a stable public API.
-- All figh syntax, filters (14), directives (8), limits, and API shapes on
+- All figh syntax, filters (15), directives (8), limits, and API shapes on
   the site are sourced from the live implementation, not invented.
 
 ## Brand commitments
