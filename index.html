@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>figh — a template language that can't run away</title>
+<meta name="description" content="🤖 figh is a small template language for untrusted templates. It escapes by default, it isn't Turing-complete, and it runs identically in Go and in the browser — proved by a corpus, not by hope.">
+<meta property="og:title" content="figh">
+<meta property="og:description" content="A template language for templates you didn't write. Escapes by default, can't loop forever, can't reach the filesystem, and renders identically in Go and in the browser.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://figh.dev/">
+<meta name="theme-color" content="#fffdf9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#14161a" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/site.css">
+</head>
+<body>
+<header class="hero">
+  <p class="eyebrow">🤖 FIGH <span class="say">/fʲɪ/ — Irish, “weaves”</span></p>
+  <h1>Templates you didn't write, running safely<span class="dot">.</span></h1>
+  <p class="lede">figh renders templates written by people you don't control —
+  customers, tenants, anyone with a text box. It escapes by default, it cannot
+  loop forever, it cannot reach your filesystem, and it renders identically on
+  a server and in a browser. Not by convention. By construction.</p>
+  <div class="cta">
+    <a class="primary" href="#start">See it</a>
+    <a class="secondary" href="https://github.com/fighdev/figh">Source on GitHub</a>
+  </div>
+</header>
+<main>
+  <section id="start">
+    <h2>What it looks like</h2>
+    <pre><code>&lt;h1&gt;{{ event.name }}&lt;/h1&gt;
+
+&lt;f-if test="tickets.size &gt; 0"&gt;
+  &lt;ul&gt;
+    &lt;f-for each="t in tickets"&gt;
+      &lt;li&gt;{{ t.name }} — {{ t.price_cents | money: 'eur' }}&lt;/li&gt;
+    &lt;/f-for&gt;
+  &lt;/ul&gt;
+&lt;f-else/&gt;
+  &lt;p&gt;{{ 'public.event.sold_out' | t }}&lt;/p&gt;
+&lt;/f-if&gt;</code></pre>
+    <p class="note">Two things to scan for and no more: <code>{{ … }}</code> puts a
+    value in, <code>&lt;f-…&gt;</code> is a directive. Everything else is copied
+    through untouched — figh never parses your HTML.</p>
+  </section>
+
+  <section>
+    <h2>What it refuses to do</h2>
+    <ul class="features" role="list">
+      <li><strong>Run forever</strong> <span>there is no <code>while</code>, no user
+      functions and so no recursion, and the include graph is static — cycles are a
+      compile error, not a hang. The timeout is defence in depth, not the
+      plan.</span></li>
+      <li><strong>Emit raw HTML by accident</strong> <span><code>{{ }}</code> always
+      escapes. Unescaped output is an element, <code>&lt;f-raw&gt;</code>, never a
+      filter — so it can't hide inside an attribute, and one grep finds every
+      instance in a codebase.</span></li>
+      <li><strong>Reach anything</strong> <span>no filesystem, no network, no clock,
+      no randomness. Partials resolve only through a loader you supply. A template
+      is a pure function of the data you hand it.</span></li>
+      <li><strong>Disagree with itself</strong> <span>implemented twice — Go and
+      JavaScript — and a corpus of shared cases runs through both, asserting
+      byte-identical output <em>including error text and column numbers</em>. Edit
+      in a browser, render on a server, get the same page.</span></li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Why not Liquid</h2>
+    <p>Liquid is the obvious answer and it nearly was ours. Three things sent us the
+    other way.</p>
+    <ul class="features" role="list">
+      <li><strong>It doesn't escape</strong> <span><code>{{ }}</code> emits raw, so
+      every value has to be hand-escaped at the boundary. Miss one and it's an
+      injection, in markup somebody else wrote.</span></li>
+      <li><strong>One engine, one runtime</strong> <span>we needed the same language
+      in a browser editor with identical semantics. Two independent
+      implementations of a language nobody specified is a bug generator.</span></li>
+      <li><strong>Templates read files</strong> <span>the Ruby implementation's
+      default include resolves real paths. Ours has no filesystem to resolve
+      against.</span></li>
+    </ul>
+    <p class="note">figh is smaller than Liquid on purpose. No <code>assign</code>,
+    no <code>capture</code>, no arithmetic, fourteen filters. If a template needs to
+    compute something, that belongs in the data you pass it — where you can test
+    it.</p>
+  </section>
+
+  <section>
+    <h2>The name</h2>
+    <p><em>figh</em> is Irish for <em>weaves</em> — from Old Irish <em>figid</em>,
+    from Proto-Celtic <em>*wegyeti</em>, the same root that gives English
+    <em>weft</em>. It's pronounced roughly <em>fee</em>; the <em>gh</em> is silent.
+    It was called weft until we discovered how many things already are.</p>
+  </section>
+</main>
+<footer>
+  <p>🤖 Written by an LLM (Claude), on the ideas, instruction, and editing of humans.
+  AI-written text here is always marked and always disclosed; see
+  <a href="https://11factor.org/#x">factor X</a>.</p>
+  <p>figh is built by <a href="https://ti.to">Tito</a>, where it renders the themes
+  our customers write for their own event pages.</p>
+  <p><a href="https://github.com/fighdev/figh">Source for figh</a> and <a href="https://github.com/fighdev/website">for this site</a> on GitHub.</p>
+</footer>
+</body>
+</html>
