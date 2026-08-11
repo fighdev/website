@@ -1,8 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="figh">
-  <!-- A weave: warp threads crossed by one weft pass, in terminal amber. -->
-  <rect width="32" height="32" rx="6" fill="#14120c"/>
-  <g stroke="#ffb454" stroke-width="2.4" stroke-linecap="round">
-    <path d="M9 6v20M16 6v20M23 6v20"/>
-    <path d="M5 16h22" stroke-width="3.4"/>
+  <!-- A weave: warp threads in the syntax hues, crossed by one teal weft pass. -->
+  <rect width="32" height="32" rx="6" fill="#101318"/>
+  <g stroke-width="2.4" stroke-linecap="round">
+    <path d="M9 6v20" stroke="#b9a7f9"/>
+    <path d="M16 6v20" stroke="#74d0e0"/>
+    <path d="M23 6v20" stroke="#9ed08a"/>
+    <path d="M5 16h22" stroke="#63d3c4" stroke-width="3.4"/>
   </g>
 </svg>
