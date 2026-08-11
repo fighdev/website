@@ -8,6 +8,7 @@
 export default function (eleventyConfig) {
   eleventyConfig.addPassthroughCopy("src/site.css");
   eleventyConfig.addPassthroughCopy("src/favicon.svg");
+  eleventyConfig.addPassthroughCopy("src/fonts");
   eleventyConfig.addPassthroughCopy("src/CNAME");
   eleventyConfig.addPassthroughCopy("src/.nojekyll");
   return {

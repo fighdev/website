@@ -1,38 +1,72 @@
-/* 🤖 figh.dev stylesheet — one page, no build step, no JavaScript.
-   The page is set as a manual page: FIGH(5), File Formats Manual.
-   Dark scheme is a phosphor terminal; light scheme is the printed manual. */
+/* 🤖 figh.dev stylesheet — served as-is, no JavaScript.
+   Two pages, one world: FIGH(7) is the overview, FIGH(5) is the manual.
+   The set is a manual page rendered on a modern terminal: cool slate in
+   dark, crisp paper in light, and a restrained multi-hue token palette
+   that does the talking in code. The woven hairline under the header is
+   the weft thread, in the syntax colors. */
 
 :root {
-  /* printed manual (light) */
-  --bg: #f7f3ea;
-  --ink: #26221a;
-  --muted: #6d6555;
-  --accent: #8a5a1f;          /* amber, as ink */
-  --accent-bright: #6f4715;
-  --rule: #e4dcc9;
-  --code-bg: #efe8d6;
-  --syn-dir: #8a5a1f;         /* figh directives + keywords */
-  --syn-str: #4e6b2f;         /* string literals */
-  --syn-interp: #6f4715;      /* {{ }} */
-  --syn-dim: #6d6555;         /* host HTML, dimmed on purpose */
+  /* crisp paper (light) */
+  --bg: #ffffff;
+  --ink: #1c2128;
+  --muted: #57606a;
+  --accent: #0b7f76;          /* teal — links, cursor, the self name */
+  --accent-bright: #0a6a63;
+  --rule: #d8dee4;
+  --code-bg: #f6f8fa;
+  --code-rule: #d8dee4;
+  --syn-dir: #6f42c1;         /* f- directives: violet */
+  --syn-interp: #077280;      /* {{ }}: cyan */
+  --syn-str: #2f7d32;         /* strings: green */
+  --syn-kw: #b34576;          /* go/js keywords: pink */
+  --syn-fn: #0b63ce;          /* functions: blue */
+  --syn-num: #6f42c1;         /* numbers ride with violet */
+  --syn-cmt: #67707b;         /* comments */
+  --syn-dim: #57606a;         /* host HTML, dimmed on purpose */
+  --thread-a: #6f42c1;
+  --thread-b: #087f8c;
+  --thread-c: #2f7d32;
+  --thread-d: #b34576;
   --max: 86ch;
-  --mono: "Berkeley Mono", "JetBrains Mono", "Cascadia Code", ui-monospace,
-          SFMono-Regular, Menlo, Consolas, monospace;
+  --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas,
+          monospace;
+}
+/* Self-hosted, OFL-licensed; see /fonts/OFL.txt. No third-party fetches. */
+@font-face {
+  font-family: "JetBrains Mono"; font-style: normal; font-weight: 400;
+  font-display: swap; src: url("/fonts/JetBrainsMono-Regular.woff2") format("woff2");
+}
+@font-face {
+  font-family: "JetBrains Mono"; font-style: normal; font-weight: 700;
+  font-display: swap; src: url("/fonts/JetBrainsMono-Bold.woff2") format("woff2");
+}
+@font-face {
+  font-family: "JetBrains Mono"; font-style: italic; font-weight: 400;
+  font-display: swap; src: url("/fonts/JetBrainsMono-Italic.woff2") format("woff2");
 }
 @media (prefers-color-scheme: dark) {
   :root {
-    /* phosphor terminal (dark) */
-    --bg: #14120c;
-    --ink: #e6ddc6;
-    --muted: #8f8672;
-    --accent: #ffb454;
-    --accent-bright: #ffcf8a;
-    --rule: #2a261c;
-    --code-bg: #1b1810;
-    --syn-dir: #ffb454;
-    --syn-str: #a8c97a;
-    --syn-interp: #ffcf8a;
-    --syn-dim: #8f8672;
+    /* modern terminal (dark) */
+    --bg: #101318;
+    --ink: #dce3ed;
+    --muted: #8b95a5;
+    --accent: #63d3c4;
+    --accent-bright: #8ae5d9;
+    --rule: #222936;
+    --code-bg: #161b23;
+    --code-rule: #232b38;
+    --syn-dir: #b9a7f9;
+    --syn-interp: #74d0e0;
+    --syn-str: #9ed08a;
+    --syn-kw: #f195b2;
+    --syn-fn: #85b8f8;
+    --syn-num: #b9a7f9;
+    --syn-cmt: #78849a;
+    --syn-dim: #8b95a5;
+    --thread-a: #b9a7f9;
+    --thread-b: #74d0e0;
+    --thread-c: #9ed08a;
+    --thread-d: #f195b2;
   }
 }
 
@@ -55,12 +89,28 @@ main, header.man-head, footer.man-foot { max-width: var(--max); margin: 0 auto; 
 /* ------------------------------------------------ man page frame */
 header.man-head {
   display: flex; justify-content: space-between; gap: 1rem;
-  color: var(--muted); padding: 1.5rem 0 0;
+  color: var(--muted); padding: 1.5rem 0 0.9rem;
+  position: relative;
 }
 header.man-head .center { text-align: center; }
-@media (max-width: 40rem) {
-  /* A 45-column terminal drops the right-hand title, like man itself. */
-  header.man-head > span:last-child, footer.man-foot > span:first-child { display: none; }
+header.man-head a { color: var(--muted); text-decoration: none; }
+header.man-head a:hover { color: var(--accent); }
+/* The weft thread: the syntax palette woven under the header — two rows
+   of the same four-hue pattern, phase-shifted half a period so the
+   colors interlace over-and-under like the favicon's weave. */
+header.man-head::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 4px;
+  background-image:
+    repeating-linear-gradient(90deg,
+      var(--thread-a) 0 1.5ch, var(--thread-b) 1.5ch 3ch,
+      var(--thread-c) 3ch 4.5ch, var(--thread-d) 4.5ch 6ch),
+    repeating-linear-gradient(90deg,
+      var(--thread-c) 0 1.5ch, var(--thread-d) 1.5ch 3ch,
+      var(--thread-a) 3ch 4.5ch, var(--thread-b) 4.5ch 6ch);
+  background-size: 100% 2px, 100% 2px;
+  background-position: 0 0, 1.5ch 2px;
+  background-repeat: no-repeat;
+  border-radius: 2px;
 }
 footer.man-foot {
   display: flex; justify-content: space-between; gap: 1rem;
@@ -74,6 +124,10 @@ footer.man-foot {
 }
 @keyframes blink { 50% { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .cursor { animation: none; } }
+@media (max-width: 40rem) {
+  /* A 45-column terminal drops the right-hand title, like man itself. */
+  header.man-head > span:last-child, footer.man-foot > span:first-child { display: none; }
+}
 
 /* ------------------------------------------------ sections */
 section { padding: 2rem 0 0; }
@@ -88,7 +142,7 @@ h2 a:hover::after { content: " #"; color: var(--muted); }
 .sect > p, .sect > pre, .sect > table, .sect > ul, .sect > ol { margin-bottom: 1rem; }
 
 #name h1 {
-  font-size: clamp(1.05rem, 3.5vw, 1.45rem);
+  font-size: clamp(1.05rem, 3.5vw, 1.5rem);
   font-weight: 700; line-height: 1.4; letter-spacing: 0;
 }
 #name h1 .self { color: var(--accent); }
@@ -101,6 +155,15 @@ em { font-style: italic; }
 a { color: var(--accent); text-underline-offset: 3px; text-decoration-thickness: 1px; }
 a:hover { color: var(--accent-bright); }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 2px; }
+
+/* Manual call-to-action on the overview page: styled as what it is,
+   a SEE ALSO reference you can press. */
+.manual-link {
+  display: inline-block; margin-top: 0.25rem;
+  border: 1px solid var(--rule); border-radius: 6px;
+  padding: 0.55rem 1.1rem; text-decoration: none; font-weight: 700;
+}
+.manual-link:hover { border-color: var(--accent); }
 
 /* ------------------------------------------------ contents */
 nav.toc ol {
@@ -116,8 +179,8 @@ nav.toc .n { color: var(--muted); }
 /* ------------------------------------------------ code */
 pre {
   background: var(--code-bg);
-  border: 1px solid var(--rule);
-  border-radius: 4px;
+  border: 1px solid var(--code-rule);
+  border-radius: 6px;
   overflow-x: auto;
   padding: 1rem 1.25rem;
   line-height: 1.55;
@@ -128,25 +191,28 @@ code { font-family: var(--mono); font-size: 0.9em; }
 pre code { font-size: 0.875rem; }
 p code, li code, dt code, td code, dd code {
   background: var(--code-bg);
-  border: 1px solid var(--rule);
-  border-radius: 3px;
+  border: 1px solid var(--code-rule);
+  border-radius: 4px;
   padding: 0.05em 0.3em;
 }
 dt code { border: 0; background: none; padding: 0; }
 
-/* Syntax: figh constructs are lit; the host's HTML is dimmed.
-   That contrast is the point — figh never parses your markup. */
-.k  { color: var(--syn-dir); font-weight: 700; }   /* directives, keywords */
-.s  { color: var(--syn-str); }                     /* string literals */
-.i  { color: var(--syn-interp); }                  /* {{ interpolation }} */
-.c  { color: var(--muted); font-style: italic; }   /* comments */
-.h  { color: var(--syn-dim); }                     /* host HTML, untouched */
-.err { color: var(--accent); }
+/* Syntax tokens. In figh samples the language's own surface is lit and
+   the host's HTML is dimmed: figh never parses your markup. */
+.k   { color: var(--syn-dir); font-weight: 700; }  /* figh directives */
+.i   { color: var(--syn-interp); }                 /* {{ interpolation }} */
+.s   { color: var(--syn-str); }                    /* string literals */
+.kw  { color: var(--syn-kw); }                     /* go/js keywords */
+.fn  { color: var(--syn-fn); }                     /* functions, fields */
+.n   { color: var(--syn-num); }                    /* numbers */
+.c   { color: var(--syn-cmt); font-style: italic; }/* comments */
+.h   { color: var(--syn-dim); }                    /* host HTML, untouched */
+.err { color: var(--syn-kw); }
 
 /* ------------------------------------------------ definition lists */
 dl { margin-bottom: 1rem; }
 dt { margin-top: 1.1rem; }
-dt code, dt { color: var(--accent); font-weight: 700; }
+dt, dt code { color: var(--syn-dir); font-weight: 700; }
 dd { margin-left: 3ch; }
 dd > p, dd > pre { margin-bottom: 0.75rem; }
 dd .note { display: block; }
@@ -166,3 +232,20 @@ th { font-weight: 700; }
 .sect ul, .sect ol { padding-left: 2.5ch; }
 .sect li { margin-bottom: 0.35rem; }
 .sect li::marker { color: var(--muted); }
+
+/* ------------------------------------------------ overview page */
+/* The refusals, in the manual's own form: a hanging list with hairline
+   separators, ✗ set like terminal output. */
+.refusals { list-style: none; padding: 0 !important; }
+.refusals li { margin: 0; border-top: 1px solid var(--rule); padding: 0.85rem 0; }
+.refusals li:first-child { border-top: 0; padding-top: 0.1rem; }
+.refusals strong { display: block; margin-bottom: 0.1rem; }
+.refusals strong::before { content: "✗ "; color: var(--syn-kw); }
+.refusals span { color: var(--muted); display: block; padding-left: 2ch; }
+
+.how-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem 1.5ch;
+  margin-bottom: 1rem; }
+@media (max-width: 60rem) { .how-grid { grid-template-columns: 1fr; } }
+.how-grid figure { margin: 0; min-width: 0; }
+.how-grid figcaption { color: var(--muted); margin-bottom: 0.4rem; }
+.how-grid pre { height: calc(100% - 1.9rem); }

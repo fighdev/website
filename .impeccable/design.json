@@ -1,0 +1,142 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-08-11T00:00:00Z",
+  "title": "Design System: figh.dev",
+  "extensions": {
+    "colorMeta": {
+      "paper": { "role": "neutral", "displayName": "Paper / Slate", "canonical": "#ffffff", "dark": "#101318", "tonalRamp": ["oklch(15% 0.015 250)", "oklch(26% 0.015 250)", "oklch(38% 0.012 250)", "oklch(49% 0.01 250)", "oklch(60% 0.008 250)", "oklch(72% 0.006 250)", "oklch(83% 0.004 250)", "oklch(95% 0.002 250)"] },
+      "ink": { "role": "neutral", "displayName": "Ink", "canonical": "#1c2128", "dark": "#dce3ed", "tonalRamp": ["oklch(15% 0.02 255)", "oklch(26% 0.02 255)", "oklch(38% 0.018 255)", "oklch(49% 0.016 255)", "oklch(60% 0.014 255)", "oklch(72% 0.012 255)", "oklch(83% 0.01 255)", "oklch(95% 0.008 255)"] },
+      "muted": { "role": "neutral", "displayName": "Muted", "canonical": "#57606a", "dark": "#8b95a5", "tonalRamp": ["oklch(15% 0.02 250)", "oklch(26% 0.02 250)", "oklch(38% 0.02 250)", "oklch(49% 0.02 250)", "oklch(60% 0.02 250)", "oklch(72% 0.02 250)", "oklch(83% 0.02 250)", "oklch(95% 0.02 250)"] },
+      "teal-accent": { "role": "primary", "displayName": "Terminal Teal", "canonical": "#0b7f76", "dark": "#63d3c4", "tonalRamp": ["oklch(15% 0.06 183)", "oklch(26% 0.08 183)", "oklch(38% 0.09 183)", "oklch(49% 0.1 183)", "oklch(60% 0.1 183)", "oklch(72% 0.09 183)", "oklch(83% 0.08 183)", "oklch(95% 0.04 183)"] },
+      "teal-bright": { "role": "primary", "displayName": "Teal Bright", "canonical": "#0a6a63", "dark": "#8ae5d9", "tonalRamp": ["oklch(15% 0.06 183)", "oklch(26% 0.08 183)", "oklch(38% 0.09 183)", "oklch(49% 0.1 183)", "oklch(60% 0.1 183)", "oklch(72% 0.09 183)", "oklch(83% 0.08 183)", "oklch(95% 0.04 183)"] },
+      "hairline": { "role": "neutral", "displayName": "Hairline", "canonical": "#d8dee4", "dark": "#222936", "tonalRamp": ["oklch(15% 0.01 245)", "oklch(26% 0.01 245)", "oklch(38% 0.01 245)", "oklch(49% 0.01 245)", "oklch(60% 0.01 245)", "oklch(72% 0.01 245)", "oklch(83% 0.01 245)", "oklch(95% 0.008 245)"] },
+      "code-bg": { "role": "neutral", "displayName": "Code Panel", "canonical": "#f6f8fa", "dark": "#161b23", "tonalRamp": ["oklch(15% 0.012 245)", "oklch(26% 0.012 245)", "oklch(38% 0.01 245)", "oklch(49% 0.01 245)", "oklch(60% 0.008 245)", "oklch(72% 0.006 245)", "oklch(83% 0.005 245)", "oklch(97% 0.004 245)"] },
+      "syn-directive-violet": { "role": "syntax", "displayName": "Directive Violet", "canonical": "#6f42c1", "dark": "#b9a7f9", "tonalRamp": ["oklch(15% 0.1 295)", "oklch(26% 0.13 295)", "oklch(38% 0.15 295)", "oklch(49% 0.16 295)", "oklch(60% 0.15 295)", "oklch(72% 0.13 295)", "oklch(83% 0.1 295)", "oklch(95% 0.04 295)"] },
+      "syn-interp-cyan": { "role": "syntax", "displayName": "Interpolation Cyan", "canonical": "#077280", "dark": "#74d0e0", "tonalRamp": ["oklch(15% 0.05 205)", "oklch(26% 0.07 205)", "oklch(38% 0.08 205)", "oklch(49% 0.09 205)", "oklch(60% 0.09 205)", "oklch(72% 0.08 205)", "oklch(83% 0.07 205)", "oklch(95% 0.03 205)"] },
+      "syn-string-green": { "role": "syntax", "displayName": "String Green", "canonical": "#2f7d32", "dark": "#9ed08a", "tonalRamp": ["oklch(15% 0.06 145)", "oklch(26% 0.08 145)", "oklch(38% 0.1 145)", "oklch(49% 0.11 145)", "oklch(60% 0.11 145)", "oklch(72% 0.1 145)", "oklch(83% 0.08 145)", "oklch(95% 0.04 145)"] },
+      "syn-keyword-pink": { "role": "syntax", "displayName": "Keyword Pink", "canonical": "#b34576", "dark": "#f195b2", "tonalRamp": ["oklch(15% 0.08 355)", "oklch(26% 0.1 355)", "oklch(38% 0.12 355)", "oklch(49% 0.13 355)", "oklch(60% 0.13 355)", "oklch(72% 0.11 355)", "oklch(83% 0.09 355)", "oklch(95% 0.04 355)"] },
+      "syn-function-blue": { "role": "syntax", "displayName": "Function Blue", "canonical": "#0b63ce", "dark": "#85b8f8", "tonalRamp": ["oklch(15% 0.09 258)", "oklch(26% 0.12 258)", "oklch(38% 0.14 258)", "oklch(49% 0.15 258)", "oklch(60% 0.14 258)", "oklch(72% 0.12 258)", "oklch(83% 0.09 258)", "oklch(95% 0.04 258)"] },
+      "syn-comment": { "role": "syntax", "displayName": "Comment Gray", "canonical": "#67707b", "dark": "#78849a", "tonalRamp": ["oklch(15% 0.015 250)", "oklch(26% 0.015 250)", "oklch(38% 0.015 250)", "oklch(49% 0.015 250)", "oklch(60% 0.015 250)", "oklch(72% 0.015 250)", "oklch(83% 0.015 250)", "oklch(95% 0.01 250)"] }
+    },
+    "typographyMeta": {
+      "title": { "displayName": "Title (NAME line)", "purpose": "The h1 NAME line only — the single size increase on the site; project name inside takes teal." },
+      "headline": { "displayName": "Section Head", "purpose": "h2 man-section heads, authored in literal UPPERCASE, self-anchored with hover ' #'." },
+      "body": { "displayName": "Body", "purpose": "All prose at 0.95rem/1.65 inside the 86ch column; notes and asides drop to muted." },
+      "code": { "displayName": "Code", "purpose": "0.875rem in pre blocks (1.55 lh), 0.9em inline; bold reserved for figh directives." }
+    },
+    "shadows": [],
+    "motion": [
+      { "name": "cursor-blink", "value": "blink 1.2s steps(1) infinite (50% opacity 0)", "purpose": "The footer's blinking terminal cursor; disabled under prefers-reduced-motion." },
+      { "name": "smooth-scroll", "value": "scroll-behavior: smooth", "purpose": "Anchor navigation between man sections; reverts to auto under prefers-reduced-motion." }
+    ],
+    "breakpoints": [
+      { "name": "narrow-terminal", "value": "40rem", "purpose": "Right-hand running title drops (like man itself); sect indent collapses; TOC to one column; dd indent halves." },
+      { "name": "sample-stack", "value": "60rem", "purpose": "Side-by-side code sample grid stacks to one column." }
+    ],
+    "darkScheme": {
+      "mechanism": "prefers-color-scheme: dark overrides every :root token; no scheme-specific component rules exist.",
+      "note": "Frontmatter carries the light (:root) values; each colorMeta entry's `dark` field carries the dark counterpart."
+    }
+  },
+  "components": [
+    {
+      "name": "Link",
+      "kind": "custom",
+      "refersTo": "link",
+      "description": "Teal underlined text link; the only accent on chrome.",
+      "html": "<a class=\"ds-link\" href=\"#\">figh(5)</a>",
+      "css": ".ds-link { color: var(--accent, #0b7f76); font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 0.95rem; text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; } .ds-link:hover { color: var(--accent-bright, #0a6a63); } .ds-link:focus-visible { outline: 2px solid var(--accent, #0b7f76); outline-offset: 2px; border-radius: 2px; }"
+    },
+    {
+      "name": "Manual Link",
+      "kind": "button",
+      "refersTo": "manual-link",
+      "description": "The one button: a SEE ALSO reference you can press — hairline border, bold mono, no fill.",
+      "html": "<a class=\"ds-manual-link\" href=\"#\">figh(5) — the complete manual →</a>",
+      "css": ".ds-manual-link { display: inline-block; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 0.95rem; font-weight: 700; color: var(--ink, #1c2128); border: 1px solid var(--rule, #d8dee4); border-radius: 6px; padding: 0.55rem 1.1rem; text-decoration: none; background: transparent; } .ds-manual-link:hover { border-color: var(--accent, #0b7f76); } .ds-manual-link:focus-visible { outline: 2px solid var(--accent, #0b7f76); outline-offset: 2px; border-radius: 2px; }"
+    },
+    {
+      "name": "Code Block (lit vs dim)",
+      "kind": "card",
+      "refersTo": "code-block",
+      "description": "Tinted, hairlined sample panel; figh syntax lit in the multi-hue palette, host HTML dimmed.",
+      "html": "<pre class=\"ds-pre\"><code><span class=\"ds-h\">&lt;h1&gt;</span><span class=\"ds-i\">{{ event.name }}</span><span class=\"ds-h\">&lt;/h1&gt;</span>\n<span class=\"ds-k\">&lt;f-if</span> <span class=\"ds-k\">test=</span><span class=\"ds-s\">\"tickets\"</span><span class=\"ds-k\">&gt;</span>\n  <span class=\"ds-h\">&lt;li&gt;</span><span class=\"ds-i\">{{ t.price | money: 'eur' }}</span><span class=\"ds-h\">&lt;/li&gt;</span>\n<span class=\"ds-k\">&lt;/f-if&gt;</span></code></pre>",
+      "css": ".ds-pre { background: var(--code-bg, #f6f8fa); border: 1px solid var(--code-rule, #d8dee4); border-radius: 6px; overflow-x: auto; padding: 1rem 1.25rem; line-height: 1.55; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 0.875rem; color: var(--ink, #1c2128); } .ds-pre .ds-k { color: var(--syn-dir, #6f42c1); font-weight: 700; } .ds-pre .ds-i { color: var(--syn-interp, #077280); } .ds-pre .ds-s { color: var(--syn-str, #2f7d32); } .ds-pre .ds-h { color: var(--syn-dim, #57606a); }"
+    },
+    {
+      "name": "Inline Code",
+      "kind": "chip",
+      "refersTo": "code-inline",
+      "description": "Panel-tinted code chip inside prose.",
+      "html": "<p class=\"ds-prose\">figh scans for <code class=\"ds-code\">{{ }}</code> and copies everything else through.</p>",
+      "css": ".ds-prose { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 0.95rem; line-height: 1.65; color: var(--ink, #1c2128); } .ds-code { font-family: inherit; font-size: 0.9em; background: var(--code-bg, #f6f8fa); border: 1px solid var(--code-rule, #d8dee4); border-radius: 4px; padding: 0.05em 0.3em; }"
+    },
+    {
+      "name": "Man Head with Weave",
+      "kind": "nav",
+      "refersTo": null,
+      "description": "Three-part running head over the woven four-color hairline — two phase-shifted stripe rows interlacing like the favicon's weave.",
+      "html": "<header class=\"ds-man-head\"><span>🤖 FIGH(7)</span><span class=\"ds-center\">Overview</span><span>FIGH(7)</span></header>",
+      "css": ".ds-man-head { display: flex; justify-content: space-between; gap: 1rem; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 0.95rem; color: var(--muted, #57606a); padding: 1.5rem 0 0.9rem; position: relative; } .ds-man-head .ds-center { text-align: center; } .ds-man-head::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 4px; background-image: repeating-linear-gradient(90deg, var(--thread-a, #6f42c1) 0 1.5ch, var(--thread-b, #087f8c) 1.5ch 3ch, var(--thread-c, #2f7d32) 3ch 4.5ch, var(--thread-d, #b34576) 4.5ch 6ch), repeating-linear-gradient(90deg, var(--thread-c, #2f7d32) 0 1.5ch, var(--thread-d, #b34576) 1.5ch 3ch, var(--thread-a, #6f42c1) 3ch 4.5ch, var(--thread-b, #087f8c) 4.5ch 6ch); background-size: 100% 2px, 100% 2px; background-position: 0 0, 1.5ch 2px; background-repeat: no-repeat; border-radius: 2px; }"
+    },
+    {
+      "name": "Section Head",
+      "kind": "custom",
+      "refersTo": null,
+      "description": "Uppercase man-section head, self-anchored, ' #' on hover.",
+      "html": "<h2 class=\"ds-h2\"><a href=\"#\">WHY YOU'D USE IT</a></h2>",
+      "css": ".ds-h2 { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 0.95rem; font-weight: 700; letter-spacing: 0.05em; margin: 0 0 0.9rem; color: var(--ink, #1c2128); } .ds-h2 a { color: inherit; text-decoration: none; } .ds-h2 a:hover::after { content: ' #'; color: var(--muted, #57606a); }"
+    },
+    {
+      "name": "Refusals List",
+      "kind": "custom",
+      "refersTo": null,
+      "description": "Signature list: product refusals set like terminal output — hairline separators, pink ✗, muted explanation.",
+      "html": "<ul class=\"ds-refusals\"><li><strong>Run forever</strong> <span>no while, no user functions, no recursion; termination is grammar, not a timeout.</span></li><li><strong>Reach anything</strong> <span>no filesystem, no network, no clock; a template is a pure function of its data.</span></li></ul>",
+      "css": ".ds-refusals { list-style: none; padding: 0; margin: 0; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 0.95rem; line-height: 1.65; color: var(--ink, #1c2128); } .ds-refusals li { margin: 0; border-top: 1px solid var(--rule, #d8dee4); padding: 0.85rem 0; } .ds-refusals li:first-child { border-top: 0; padding-top: 0.1rem; } .ds-refusals strong { display: block; font-weight: 700; margin-bottom: 0.1rem; } .ds-refusals strong::before { content: '✗ '; color: var(--syn-kw, #b34576); } .ds-refusals span { color: var(--muted, #57606a); display: block; padding-left: 2ch; }"
+    },
+    {
+      "name": "Man Foot with Cursor",
+      "kind": "custom",
+      "refersTo": null,
+      "description": "Running foot over a hairline, ending in the blinking teal cursor.",
+      "html": "<footer class=\"ds-man-foot\"><span>figh</span><span>2026-08-11</span><span>FIGH(7) <span class=\"ds-cursor\"></span></span></footer>",
+      "css": ".ds-man-foot { display: flex; justify-content: space-between; gap: 1rem; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 0.95rem; color: var(--muted, #57606a); padding: 1rem 0; border-top: 1px solid var(--rule, #d8dee4); } .ds-cursor { display: inline-block; width: 0.6em; height: 1.1em; background: var(--accent, #0b7f76); vertical-align: text-bottom; animation: ds-blink 1.2s steps(1) infinite; } @keyframes ds-blink { 50% { opacity: 0; } } @media (prefers-reduced-motion: reduce) { .ds-cursor { animation: none; } }"
+    }
+  ],
+  "narrative": {
+    "northStar": "A man page on a modern terminal",
+    "overview": "The whole site is one artifact rendered twice: FIGH(7) and FIGH(5), a Unix manual page displayed on a good modern terminal emulator. Everything follows from that frame — monospace throughout, a single centered 86ch column, man's header/footer running titles, uppercase section names, ch-based indentation, and a palette split into two first-class schemes: crisp paper in light, cool slate in dark. The page chrome speaks in one quiet voice (ink, muted gray, teal); all of the color lives inside the code samples, where a multi-hue syntax palette does the talking. The one ornament is the weave: a four-color woven hairline under the header, echoed by the favicon's warp-and-weft mark. Density is documentation density: long measure capped at 86ch, generous 1.65 line height, hairline rules instead of boxes, no imagery, no shadows, no JavaScript. Hierarchy comes from weight, indentation, and space — almost never from size. The build rejects the SaaS hero-with-gradient arrangement entirely; the \"hero\" is the NAME section and a lit code sample.",
+    "keyCharacteristics": [
+      "Man-page structure worn literally: running heads, NAME/SEE ALSO sections, § markers, a date-stamped footer.",
+      "Mono-only typography (self-hosted JetBrains Mono), near-flat type ramp.",
+      "Quiet chrome, loud code: teal is the site's only UI accent; violet/cyan/green/pink/blue belong to syntax.",
+      "Lit-vs-dim code samples as a product argument: figh syntax bright, host HTML dimmed.",
+      "Flat, hairline-ruled surfaces; light and dark equally canonical via prefers-color-scheme."
+    ],
+    "rules": [
+      { "name": "The Quiet Chrome Rule", "body": "Teal is the only accent permitted on UI chrome (links, cursor, focus, selection). The five syntax hues live inside code samples and the woven hairline, nowhere else.", "section": "colors" },
+      { "name": "The Lit-vs-Dim Rule", "body": "In every figh sample, figh's own surface (directives, interpolation) is lit in syntax color while host HTML is dimmed to muted gray. This is a product claim rendered visually — figh never parses your markup — and no code sample may break it.", "section": "colors" },
+      { "name": "The Two-Scheme Rule", "body": "Light and dark are both first-class, switched only by prefers-color-scheme at the token layer. Never hard-code a scheme-specific color in a component; never add warm hues (no warm browns) in either scheme.", "section": "colors" },
+      { "name": "The Flat Ramp Rule", "body": "One body size carries the site. New surfaces get hierarchy from weight, uppercase, indentation, and space; do not introduce new font sizes beyond the four roles.", "section": "typography" },
+      { "name": "The ch-Grid Rule", "body": "Horizontal measure and indentation are specified in ch (86ch column, 3ch indents); vertical spacing is specified in rem. Keep new spacing on those axes.", "section": "layout" },
+      { "name": "The Hairline Rule", "body": "Structure is drawn with 1px hairlines in the rule color, never with shadows, never heavier than 1px. If a surface needs separation, it gets a hairline or a code-panel tint — nothing else.", "section": "elevation" }
+    ],
+    "dos": [
+      "Do set everything in JetBrains Mono; there is no second typeface.",
+      "Do keep all color tokens paired — a light value on :root, a dark value in the prefers-color-scheme: dark block — and reference only the variables.",
+      "Do keep syntax hues inside code samples and the weave (The Quiet Chrome Rule); teal alone touches links, cursor, focus, and selection.",
+      "Do light figh syntax and dim host HTML in every figh sample (The Lit-vs-Dim Rule).",
+      "Do use the world's native glyphs as ornament — §, ✗, →, the blinking cursor — set as colored text, and mark AI authorship with a visible 🤖 (product commitment).",
+      "Do measure horizontal space in ch and vertical space in rem (The ch-Grid Rule), inside the 86ch column.",
+      "Do gate all motion (cursor blink, smooth scroll) behind prefers-reduced-motion."
+    ],
+    "donts": [
+      "Don't use box shadows, elevation, or borders heavier than 1px; the weave's repeating hard-stop gradient is the only gradient device — no soft color fades.",
+      "Don't introduce new font sizes; hierarchy comes from weight, UPPERCASE, indentation, and space (The Flat Ramp Rule).",
+      "Don't add warm hues in either scheme (no warm browns), and don't let dark mode drift toward pure black — it is cool slate (#101318).",
+      "Don't build hero sections, gradient banners, or card grids; new surfaces are man-page sections with uppercase anchored heads.",
+      "Don't ship JavaScript, third-party fonts, analytics, or images; the favicon SVG is the only graphic."
+    ]
+  }
+}
