@@ -1,0 +1,644 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>figh(5) — figh interpolates guarded HTML</title>
+<meta name="description" content="🤖 figh is a small template language for untrusted templates. It escapes by default, it always halts, it can't reach the filesystem, and it renders byte-identically in Go and in the browser. This page is the complete manual.">
+<meta property="og:title" content="figh(5)">
+<meta property="og:description" content="figh interpolates guarded HTML. A template language for templates you didn't write: escapes by default, always halts, sees nothing but the data you hand it, byte-identical in Go and JavaScript. The complete manual.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://figh.dev/">
+<meta name="theme-color" content="#f7f3ea" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#14120c" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/site.css">
+</head>
+<body>
+
+<header class="man-head">
+  <span>🤖 FIGH(5)</span>
+  <span class="center">File Formats Manual</span>
+  <span>FIGH(5)</span>
+</header>
+
+<main>
+
+<section id="name">
+  <h2><a href="#name">NAME</a></h2>
+  <div class="sect">
+    <h1><span class="self">figh</span> — figh interpolates guarded HTML</h1>
+    <p class="aside">The name is a recursive acronym. It is the only recursion in
+    the language.</p>
+  </div>
+</section>
+
+<section id="synopsis">
+  <h2><a href="#synopsis">SYNOPSIS</a></h2>
+  <div class="sect">
+<pre><code><span class="h">&lt;h1&gt;</span><span class="i">{{ event.name }}</span><span class="h">&lt;/h1&gt;</span>
+
+<span class="k">&lt;f-if</span> <span class="k">test=</span><span class="s">"tickets"</span><span class="k">&gt;</span>
+  <span class="h">&lt;ul&gt;</span>
+    <span class="k">&lt;f-for</span> <span class="k">each=</span><span class="s">"t in tickets"</span><span class="k">&gt;</span>
+      <span class="h">&lt;li&gt;</span><span class="i">{{ t.holder | default: 'unclaimed' }}</span> — <span class="i">{{ t.price | money: 'eur' }}</span><span class="h">&lt;/li&gt;</span>
+    <span class="k">&lt;/f-for&gt;</span>
+  <span class="h">&lt;/ul&gt;</span>
+<span class="k">&lt;f-else/&gt;</span>
+  <span class="h">&lt;p&gt;</span><span class="i">{{ 'public.event.sold_out' | t }}</span><span class="h">&lt;/p&gt;</span>
+<span class="k">&lt;/f-if&gt;</span>
+
+<span class="k">&lt;f-include</span> <span class="k">src=</span><span class="s">"partials/footer.figh"</span><span class="k">/&gt;</span></code></pre>
+    <p>Rendering, from Go and from the browser, respectively:</p>
+<pre><code>out, err := figh.RenderGuarded(<span class="s">"event.figh"</span>, loader, env, figh.Limits{})</code></pre>
+<pre><code>const res = figh.renderToResult(<span class="s">"event.figh"</span>, loader, env)</code></pre>
+    <p class="note">In every example on this page, figh's own surface is lit and
+    the host HTML is dim. That is the whole parser story: figh scans for
+    <code>{{ }}</code> and <code>&lt;f-…&gt;</code> and copies everything else
+    through untouched. It never parses your markup.</p>
+  </div>
+</section>
+
+<section id="description">
+  <h2><a href="#description">DESCRIPTION</a></h2>
+  <div class="sect">
+    <p><strong>figh</strong> is a template language for templates you didn't
+    write: a customer uploads a theme, and it renders on your infrastructure,
+    next to everybody else's data. Every design decision follows from that one
+    assumption.</p>
+    <ul>
+      <li><strong>It escapes by default.</strong> <code>{{ }}</code> always
+      HTML-escapes, and there is no configuration that turns that off. The only
+      unescaped output is the <code>&lt;f-raw&gt;</code> element: greppable,
+      and impossible to hide inside an attribute value.</li>
+      <li><strong>It always halts.</strong> There is no <code>while</code>, no
+      user-defined functions and therefore no recursion, and the include graph
+      is static: cycles are a compile error. Termination is a property of the
+      grammar, not a timeout.</li>
+      <li><strong>It sees nothing.</strong> No filesystem, no network, no
+      clock, no randomness, no host objects. A template is a pure function of
+      the data you bind for it.</li>
+      <li><strong>It cannot disagree with itself.</strong> figh is implemented
+      twice, in Go and in JavaScript, and a golden corpus holds both to
+      byte-identical output, including error text and column numbers. An
+      in-browser preview cannot drift from production.</li>
+    </ul>
+    <p>A template file uses the extension <code>.figh</code> and contains two
+    kinds of figh construct and no more: <code>{{ expression }}</code> puts a
+    value in (<a href="#interpolation">INTERPOLATION</a>), and
+    <code>&lt;f-…&gt;</code> elements direct control flow
+    (<a href="#directives">DIRECTIVES</a>).</p>
+  </div>
+</section>
+
+<section id="contents">
+  <h2><a href="#contents">CONTENTS</a></h2>
+  <nav class="toc sect" aria-label="Sections of this manual">
+    <ol>
+      <li><span class="n">§</span> <a href="#interpolation">INTERPOLATION</a></li>
+      <li><span class="n">§</span> <a href="#directives">DIRECTIVES</a></li>
+      <li><span class="n">§</span> <a href="#expressions">EXPRESSIONS</a></li>
+      <li><span class="n">§</span> <a href="#filters">FILTERS</a></li>
+      <li><span class="n">§</span> <a href="#values">VALUES</a></li>
+      <li><span class="n">§</span> <a href="#go">EMBEDDING: GO</a></li>
+      <li><span class="n">§</span> <a href="#js">EMBEDDING: JAVASCRIPT</a></li>
+      <li><span class="n">§</span> <a href="#errors">ERRORS</a></li>
+      <li><span class="n">§</span> <a href="#limits">LIMITS</a></li>
+      <li><span class="n">§</span> <a href="#conformance">CONFORMANCE</a></li>
+      <li><span class="n">§</span> <a href="#availability">AVAILABILITY</a></li>
+      <li><span class="n">§</span> <a href="#colophon">COLOPHON</a></li>
+    </ol>
+  </nav>
+</section>
+
+<section id="interpolation">
+  <h2><a href="#interpolation">INTERPOLATION</a></h2>
+  <div class="sect">
+    <p><code>{{ expression }}</code> evaluates the expression and writes the
+    result, HTML-escaped, into the output. Always escaped: there is no raw
+    variant of the braces, no <code>{{{ }}}</code>, and no <code>| raw</code>
+    filter to bury in a chain.</p>
+<pre><code><span class="h">&lt;p&gt;</span>Welcome back, <span class="i">{{ buyer.first_name }}</span>.<span class="h">&lt;/p&gt;</span></code></pre>
+    <p>Three kinds of value are printable: text, numbers, and
+    <code>true</code>/<code>false</code>. Printing a list or a group of fields
+    is an error rather than a silent concatenation; it is almost always a
+    mistake, and figh's position on mistakes is a line and a column.</p>
+    <p>A missing field evaluates to nothing, and printing nothing is also an
+    error. That pairing is deliberate: reading an optional field is fine,
+    forgetting that it is optional is not. Declare the fallback where the value
+    is used:</p>
+<pre><code><span class="i">{{ ticket.note | default: '—' }}</span></code></pre>
+    <p>To emit a literal <code>{{</code> or a literal <code>&lt;f-</code>,
+    wrap the text in <a href="#d-verbatim"><code>&lt;f-verbatim&gt;</code></a>.
+    To emit markup unescaped, you want
+    <a href="#d-raw"><code>&lt;f-raw&gt;</code></a>, and you want to think
+    about it first.</p>
+  </div>
+</section>
+
+<section id="directives">
+  <h2><a href="#directives">DIRECTIVES</a></h2>
+  <div class="sect">
+    <p>Eight directives; the list is meant to stay this short. Directives live
+    in the <code>f-</code> namespace so they can never collide with an element
+    you meant to write. <code>&lt;f-else-if/&gt;</code>,
+    <code>&lt;f-else/&gt;</code> and <code>&lt;f-empty/&gt;</code> are
+    self-closing separators inside their parent, not containers, so every
+    construct has exactly one closing tag, which is what keeps "unclosed" and
+    "unexpected close" errors pointing at a real line.</p>
+    <dl>
+      <dt id="d-if"><code>&lt;f-if test="expr"&gt;</code></dt>
+      <dd>
+        <p>Conditional. Branches with <code>&lt;f-else-if test="expr"/&gt;</code>
+        and <code>&lt;f-else/&gt;</code>; at most one else, and it comes last.
+        The test uses figh's <a href="#values">one truthiness rule</a>.</p>
+<pre><code><span class="k">&lt;f-if</span> <span class="k">test=</span><span class="s">"order.paid"</span><span class="k">&gt;</span>
+  <span class="h">&lt;p&gt;</span>Paid.<span class="h">&lt;/p&gt;</span>
+<span class="k">&lt;f-else-if</span> <span class="k">test=</span><span class="s">"order.total == 0"</span><span class="k">/&gt;</span>
+  <span class="h">&lt;p&gt;</span>Free.<span class="h">&lt;/p&gt;</span>
+<span class="k">&lt;f-else/&gt;</span>
+  <span class="h">&lt;p&gt;</span>Awaiting payment.<span class="h">&lt;/p&gt;</span>
+<span class="k">&lt;/f-if&gt;</span></code></pre>
+      </dd>
+
+      <dt id="d-for"><code>&lt;f-for each="item in list"&gt;</code></dt>
+      <dd>
+        <p>The only iteration in the language: over a list that already exists
+        in bound data. An optional <code>index="i"</code> names the zero-based
+        position. The body after <code>&lt;f-empty/&gt;</code> renders when the
+        list is empty, including when the field is absent altogether.</p>
+<pre><code><span class="k">&lt;f-for</span> <span class="k">each=</span><span class="s">"t in tickets"</span> <span class="k">index=</span><span class="s">"i"</span><span class="k">&gt;</span>
+  <span class="h">&lt;li&gt;</span><span class="i">{{ i }}</span>: <span class="i">{{ t.name }}</span><span class="h">&lt;/li&gt;</span>
+<span class="k">&lt;f-empty/&gt;</span>
+  <span class="h">&lt;li&gt;</span>No tickets yet.<span class="h">&lt;/li&gt;</span>
+<span class="k">&lt;/f-for&gt;</span></code></pre>
+        <p>Looping over a group of fields yields <code>{key, value}</code>
+        pairs in sorted key order. Sorted, because Go randomizes map order and
+        JavaScript uses insertion order, and neither survives a JSON
+        round-trip:</p>
+<pre><code><span class="k">&lt;f-for</span> <span class="k">each=</span><span class="s">"field in order.metadata"</span><span class="k">&gt;</span>
+  <span class="h">&lt;dt&gt;</span><span class="i">{{ field.key }}</span><span class="h">&lt;/dt&gt;</span><span class="h">&lt;dd&gt;</span><span class="i">{{ field.value }}</span><span class="h">&lt;/dd&gt;</span>
+<span class="k">&lt;/f-for&gt;</span></code></pre>
+      </dd>
+
+      <dt id="d-include"><code>&lt;f-include src="path" …/&gt;</code></dt>
+      <dd>
+        <p>Renders a partial. <code>src</code> must be a string literal (not
+        an expression), which makes the include graph fully static: cycles are
+        a compile error, not a runtime depth counter. Paths are plain relative
+        paths (no leading <code>/</code>, no <code>.</code> or <code>..</code>
+        segments, printable ASCII) and resolve only through the
+        <a href="#go">Loader the host supplies</a>.</p>
+<pre><code><span class="k">&lt;f-include</span> <span class="k">src=</span><span class="s">"partials/nav.figh"</span> <span class="k">active=</span><span class="s">"'tickets'"</span><span class="k">/&gt;</span></code></pre>
+        <p>Every other attribute is an expression, evaluated in the caller's
+        scope and passed as a parameter. The partial sees the caller's scope
+        plus its parameters; the parameters vanish when it returns.</p>
+      </dd>
+
+      <dt id="d-raw"><code>&lt;f-raw value="expr"/&gt;</code></dt>
+      <dd>
+        <p>The only unescaped author-controlled output in the language. It is
+        an element rather than a filter for a reason: an element cannot appear
+        inside an HTML attribute value, so the worst injection site — raw text
+        spliced into <code>href="…"</code> — is unreachable by construction.
+        And <code>grep -r '&lt;f-raw'</code> finds every unescaped output in a
+        codebase.</p>
+<pre><code><span class="k">&lt;f-raw</span> <span class="k">value=</span><span class="s">"page.body_html"</span><span class="k">/&gt;</span></code></pre>
+      </dd>
+
+      <dt id="d-block"><code>&lt;f-block name="…"/&gt;</code></dt>
+      <dd>
+        <p>Emits a host-provided capability fragment — server-rendered markup
+        like a checkout form or an order-actions panel, which the template
+        wraps rather than writes. Emitted raw, because it is the host's own
+        markup, never author input. A name the host didn't put in
+        <code>Env.Blocks</code> is a compile error, so a template cannot invent
+        a capability — and a page cannot silently ship without its pay
+        button.</p>
+<pre><code><span class="k">&lt;f-block</span> <span class="k">name=</span><span class="s">"order.actions"</span><span class="k">/&gt;</span></code></pre>
+      </dd>
+
+      <dt id="d-content"><code>&lt;f-content/&gt;</code></dt>
+      <dd>
+        <p>The layout slot: emits the already-rendered view the layout wraps,
+        raw (it was escaped wherever escaping applied when it rendered).
+        Permitted only when the host marks the compile as a layout by setting
+        <code>Env.Content</code>, and then required exactly once — zero
+        swallows the page, two has no sensible reading, and both are compile
+        errors.</p>
+      </dd>
+
+      <dt id="d-copy"><code>&lt;f-copy key="…" …/&gt;</code></dt>
+      <dd>
+        <p>Emits a string from the host's wording layer — organizer-editable
+        copy, resolved by the host through its own override chain and handed to
+        figh as a flat map. figh does the <code>{variable}</code> substitution
+        only; remaining attributes supply the variables.</p>
+<pre><code><span class="k">&lt;f-copy</span> <span class="k">key=</span><span class="s">"public.order.youre_in"</span> <span class="k">name=</span><span class="s">"buyer.first_name"</span><span class="k">/&gt;</span></code></pre>
+      </dd>
+
+      <dt id="d-verbatim"><code>&lt;f-verbatim&gt;</code></dt>
+      <dd>
+        <p>Copies its body through with no scanning at all: the escape hatch
+        for documentation pages that need to show a literal <code>{{</code> or
+        a literal <code>&lt;f-</code>. (This page would need it.)</p>
+<pre><code><span class="k">&lt;f-verbatim&gt;</span>{{ this is not figh }}<span class="k">&lt;/f-verbatim&gt;</span></code></pre>
+      </dd>
+    </dl>
+  </div>
+</section>
+
+<section id="expressions">
+  <h2><a href="#expressions">EXPRESSIONS</a></h2>
+  <div class="sect">
+    <p>The expression language, complete:</p>
+<pre><code>expr    := or
+or      := and ( <span class="k">"or"</span> and )*
+and     := cmp ( <span class="k">"and"</span> cmp )*
+cmp     := unary ( (<span class="k">"=="</span> | <span class="k">"!="</span> | <span class="k">"&lt;"</span> | <span class="k">"&lt;="</span> | <span class="k">"&gt;"</span> | <span class="k">"&gt;="</span> | <span class="k">"in"</span>) unary )?
+unary   := <span class="k">"not"</span> unary | postfix
+postfix := primary ( <span class="k">"."</span> ident | <span class="k">"["</span> expr <span class="k">"]"</span> )* ( <span class="k">"|"</span> filter )*
+filter  := ident ( <span class="k">":"</span> expr (<span class="k">","</span> expr)* )?
+primary := string | int | <span class="k">"true"</span> | <span class="k">"false"</span> | <span class="k">"nil"</span> | ident | <span class="k">"("</span> expr <span class="k">")"</span></code></pre>
+    <ul>
+      <li><strong>Strings</strong> are single-quoted, with <code>\'</code> and
+      <code>\\</code> as the only escapes. Directive attributes are delimited
+      by double quotes, so a string literal never collides with its
+      container.</li>
+      <li><strong>Numbers</strong> are integers. <code>3.14</code> is a parse
+      error, not a float — see <a href="#values">VALUES</a>.</li>
+      <li><strong><code>==</code> and <code>!=</code></strong> compare
+      same-type values only; comparing a number to text is an error, never a
+      coercion. <code>nil</code> compares unequal to everything except
+      <code>nil</code>.</li>
+      <li><strong><code>&lt; &lt;= &gt; &gt;=</code></strong> are defined for
+      numbers and for text. Text compares by Unicode code point, pinned in
+      both runtimes and corpus-tested with astral characters, because
+      JavaScript's own <code>&lt;</code> would disagree.</li>
+      <li><strong><code>in</code></strong> is membership: an element of a
+      list, a substring of text, or a key of a group of fields.</li>
+      <li><strong><code>.field</code> and <code>[expr]</code></strong> read
+      into groups and lists. A missing field is nothing rather than an error;
+      what you may not do is print nothing.</li>
+      <li><strong><code>| filter</code></strong> applies a
+      <a href="#filters">filter</a>; arguments follow a colon, separated by
+      commas. Filters bind tighter than comparison, so
+      <code>tickets | size &gt; 3</code> reads as
+      <code>(tickets | size) &gt; 3</code>.</li>
+    </ul>
+    <p><strong>Absent on purpose</strong>, each for a reason worth stating:</p>
+    <ul>
+      <li><strong>No function calls.</strong> A call syntax is a request for a
+      standard library, and a standard library is a supply of
+      capabilities.</li>
+      <li><strong>No arithmetic.</strong> <code>+ - * /</code> would force
+      figh to hold Go's <code>int64</code> and JavaScript's
+      <code>Number</code> to one overflow story forever. Money is integer
+      cents formatted by a filter; nothing a template does needs to
+      compute.</li>
+      <li><strong>No assignment.</strong> State inside a template is how a
+      template language grows into a programming language.</li>
+      <li><strong>No chained comparison.</strong> <code>a &lt; b &lt; c</code>
+      is an error, not a surprise.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="filters">
+  <h2><a href="#filters">FILTERS</a></h2>
+  <div class="sect">
+    <p>Fourteen filters: a fixed allowlist of pure formatting functions.
+    There is no way for a host to register one and no way for a template to
+    define one. Everything locale-aware is formatted from shipped data tables
+    by integer arithmetic: <em>neither runtime may consult its
+    environment</em>. No <code>Intl</code>, no <code>toLocaleString</code>, no
+    <code>time.Local</code>, no tzdata — any of those would make a preview
+    depend on the author's laptop.</p>
+    <dl>
+      <dt><code>cents | money: 'eur'</code></dt>
+      <dd><p>Formats a whole number of cents as an amount in the given
+      currency, localized: <code>{{ 24900 | money: 'eur' }}</code> →
+      <code>€249.00</code>. There is no float money anywhere in figh.</p></dd>
+
+      <dt><code>n | int</code></dt>
+      <dd><p>Formats an integer with the locale's digit grouping:
+      <code>12,345</code> in <code>en</code>, <code>12.345</code> in
+      <code>de</code>.</p></dd>
+
+      <dt><code>ts | date</code>&ensp;<code>ts | date_short</code>&ensp;<code>ts | datetime</code>&ensp;<code>ts | day_month</code>&ensp;<code>ts | weekday_date</code></dt>
+      <dd>
+        <p>The date family. Input is a unix timestamp in seconds; the optional
+        argument is a time-zone offset in whole minutes (−1080 to 1080),
+        because figh has no tzdata and refuses to guess:</p>
+<pre><code><span class="i">{{ event.starts | date }}</span>                <span class="c">2 January 2027</span>
+<span class="i">{{ event.starts | date_short }}</span>          <span class="c">2 Jan 2027</span>
+<span class="i">{{ event.starts | datetime: 60 }}</span>        <span class="c">2 Jan 2027, 19:30 (UTC+1)</span>
+<span class="i">{{ event.starts | day_month }}</span>           <span class="c">2 January</span>
+<span class="i">{{ event.starts | weekday_date }}</span>        <span class="c">Sat 2 Jan 2027</span></code></pre>
+      </dd>
+
+      <dt><code>v | default: fallback</code></dt>
+      <dd><p>The fallback when a value is missing or falsy, and the only
+      filter that accepts nothing, by definition; it exists to turn an absent
+      field into something printable.</p></dd>
+
+      <dt><code>v | size</code></dt>
+      <dd><p>Items in a list, characters in text (counted in runes, the only
+      count both runtimes agree on and an author would predict), fields in a
+      group. Nothing has size 0.</p></dd>
+
+      <dt><code>list | join: ', '</code></dt>
+      <dd><p>Joins a list of text and numbers with a separator.</p></dd>
+
+      <dt><code>s | url</code></dt>
+      <dd><p>Percent-encodes text for use in a URL component. figh defines its
+      own encoding table (RFC 3986 unreserved set, uppercase hex) because Go's
+      <code>QueryEscape</code> and JavaScript's
+      <code>encodeURIComponent</code> disagree with each other.</p></dd>
+
+      <dt><code>s | escape</code></dt>
+      <dd><p>HTML-escapes explicitly — on top of the automatic escaping, so
+      the entities themselves survive to the page. For showing markup as
+      text.</p></dd>
+
+      <dt><code>'key' | t: value…</code></dt>
+      <dd><p>Looks a message up in the platform catalogue the host supplies
+      and substitutes up to nine values into its <code>%s</code>/<code>%d</code>
+      placeholders. The key must be a string literal, and it is checked when
+      the template compiles, against the catalogue and against the host's
+      rule for which keys a template may name at all. A bad key is a compile
+      error with a column, never a blank in front of a buyer.</p>
+<pre><code><span class="i">{{ 'public.pay.waiting' | t: buyer.name, order.ref }}</span></code></pre></dd>
+
+      <dt><code>'key' | tn: count, value…</code></dt>
+      <dd><p><code>t</code>'s plural-aware sibling: the first argument is a
+      count that selects the message's plural form by the locale's CLDR rules,
+      then substitutes like <code>t</code>.</p>
+<pre><code><span class="i">{{ 'public.event.left' | tn: type.left }}</span></code></pre></dd>
+    </dl>
+  </div>
+</section>
+
+<section id="values">
+  <h2><a href="#values">VALUES</a></h2>
+  <div class="sect">
+    <p>The value model is six types and nothing else:</p>
+<pre><code>nil   bool   string   int64   list   map</code></pre>
+    <p>Data enters through <code>Bind</code>, which walks the host's tree and
+    rejects anything outside the model: a struct, pointer, function or
+    channel fails at bind time, loudly, naming the path. So no reflection path
+    into host values exists for the evaluator to walk. This is the boundary
+    that makes an engine safe to point at somebody else's template: a drop map
+    that accidentally carried a <code>*sql.DB</code> is a bind error, not a
+    capability.</p>
+    <p><strong>There are no floats.</strong> Go and JavaScript print floating
+    point by separately-specified algorithms; rather than test that they agree
+    forever, figh doesn't have them. Money is integer cents, percentages are
+    basis points, anything genuinely fractional arrives pre-formatted as a
+    string. One concession to how data actually travels: JSON delivers every
+    number as a float, so a float that is <em>exactly</em> a whole number is
+    admitted and converted. <code>2500</code> binds; <code>25.5</code> is an
+    error naming the field.</p>
+    <p><strong>Integers are bounded</strong> to ±2⁵³−1, the range a JavaScript
+    <code>Number</code> represents exactly. A bigger value is a bind error on
+    the Go side rather than a preview that silently disagrees with
+    production.</p>
+    <p>Truthiness is one table, written out rather than inherited from either
+    host language — JavaScript would call <code>[]</code> truthy and Go has no
+    opinion at all:</p>
+    <div class="tbl-wrap">
+    <table>
+      <tr><th>value</th><th>truthy</th></tr>
+      <tr><td><code>nil</code>, <code>false</code>, <code>''</code>, <code>0</code>, empty list, empty group</td><td>no</td></tr>
+      <tr><td>everything else</td><td>yes</td></tr>
+    </table>
+    </div>
+  </div>
+</section>
+
+<section id="go">
+  <h2><a href="#go">EMBEDDING: GO</a></h2>
+  <div class="sect">
+    <p>The host supplies three things: templates through a
+    <code>Loader</code>, data through <code>Bind</code>, and an
+    <code>Env</code> that is everything the render can see. This is the API as
+    it runs in production today; see
+    <a href="#availability">AVAILABILITY</a> for where the module is.</p>
+<pre><code><span class="c">// Templates arrive through a Loader — figh never reads the filesystem.</span>
+<span class="c">// MapLoader is the built-in in-memory one; any Load(path) will do.</span>
+loader := figh.MapLoader{
+    <span class="s">"event.figh"</span>: <span class="s">`&lt;h1&gt;{{ event.name }} — {{ event.starts | date }}&lt;/h1&gt;
+&lt;f-for each="t in tickets"&gt;
+  &lt;li&gt;{{ t.name }} — {{ t.price | money: 'eur' }}&lt;/li&gt;
+&lt;f-empty/&gt;
+  &lt;li&gt;{{ 'public.event.sold_out' | t }}&lt;/li&gt;
+&lt;/f-for&gt;`</span>,
+}
+
+<span class="c">// Data crosses through Bind: nil, bool, string, int64, lists and maps.</span>
+<span class="c">// Anything else — a struct, a *sql.DB, a float — is rejected here.</span>
+data, err := figh.BindMap(map[string]any{
+    <span class="s">"event"</span>: map[string]any{
+        <span class="s">"name"</span>:   <span class="s">"Vector Fest"</span>,
+        <span class="s">"starts"</span>: int64(1798918200), <span class="c">// unix seconds; a filter formats it</span>
+    },
+    <span class="s">"tickets"</span>: []map[string]any{
+        {<span class="s">"name"</span>: <span class="s">"Early bird"</span>, <span class="s">"price"</span>: int64(24900)},
+        {<span class="s">"name"</span>: <span class="s">"Regular"</span>, <span class="s">"price"</span>: int64(34900)},
+    },
+})
+if err != nil {
+    <span class="c">// a host bug caught in tests — never something a template triggers</span>
+}
+
+<span class="c">// Env is everything the template can see. There is nothing else: no</span>
+<span class="c">// request, no database handle, no server.</span>
+env := &amp;figh.Env{
+    Data:   data,
+    Locale: <span class="s">"en"</span>,
+}
+
+<span class="c">// Compile + render inside the rails: timeout, output cap, panic</span>
+<span class="c">// recovery. The zero Limits value means the defaults (see LIMITS).</span>
+out, err := figh.RenderGuarded(<span class="s">"event.figh"</span>, loader, env, figh.Limits{})</code></pre>
+
+    <p>The full set of things an <code>Env</code> can carry:</p>
+    <div class="tbl-wrap">
+    <table>
+      <tr><th>field</th><th>meaning</th></tr>
+      <tr><td><code>Data</code></td><td>the bound value tree — use <code>Bind</code>/<code>BindMap</code> to build it; render re-checks</td></tr>
+      <tr><td><code>Locale</code></td><td>locale code driving the <code>money</code>/<code>int</code>/date filters</td></tr>
+      <tr><td><code>Messages</code></td><td>the platform catalogue behind <code>t</code>/<code>tn</code>, one locale, already resolved by the host; <code>nil</code> means any <code>t</code> fails loudly rather than rendering blanks</td></tr>
+      <tr><td><code>Copy</code></td><td>the host's wording layer behind <code>&lt;f-copy&gt;</code>, flattened to key → string</td></tr>
+      <tr><td><code>Content</code></td><td>the rendered view a layout wraps; non-nil marks the compile as a layout and permits <code>&lt;f-content/&gt;</code></td></tr>
+      <tr><td><code>Blocks</code></td><td>named capability fragments behind <code>&lt;f-block&gt;</code>; unknown names are compile errors</td></tr>
+      <tr><td><code>Text</code></td><td>plain-text mode: output is a data field, not a page, so interpolation stops HTML-escaping</td></tr>
+    </table>
+    </div>
+
+    <p><strong>Validating without rendering.</strong> To check
+    account-authored source before storing it (a push, an import, a dry run),
+    compile under the same rails and throw the program away:</p>
+<pre><code>prog, err := figh.CompileGuarded(<span class="s">"theme/layout.figh"</span>, loader, env, figh.Limits{})
+<span class="c">// err carries path, line and column; prog answers questions like</span>
+<span class="c">// "does this template use that block?" before you decide to render it.</span></code></pre>
+
+    <p><strong>Supplying your own Loader.</strong> A loader resolves a
+    partial's path to its source. Missing is <code>(nil, false, nil)</code>,
+    not an error, so the engine can say "there is no template at …" with a
+    position:</p>
+<pre><code>type Loader interface {
+    Load(path string) ([]byte, bool, error)
+}</code></pre>
+    <p class="note">In production this is the account's own theme store; in a
+    CLI it is a containment-checked directory; in the corpus it is a map. It
+    is never a bare filesystem call, because figh templates should not know
+    what a filesystem is.</p>
+  </div>
+</section>
+
+<section id="js">
+  <h2><a href="#js">EMBEDDING: JAVASCRIPT</a></h2>
+  <div class="sect">
+    <p>The browser runtime is one ES module plus one generated locale table:
+    no bundler, no dependencies. It exists so an editor can re-render a themed
+    page as the author types, with no server round-trip, and the corpus is
+    what makes that preview trustworthy.</p>
+<pre><code>import * as figh from <span class="s">"./figh.js"</span>;
+
+<span class="c">// A loader is anything with load(path) → source, or null for missing.</span>
+const files = {
+  <span class="s">"event.figh"</span>: editor.value,
+  <span class="s">"partials/nav.figh"</span>: <span class="s">"…"</span>,
+};
+const loader = { load: (path) =&gt; files[path] ?? null };
+
+<span class="c">// Data is plain JSON values. bind() applies the same six-type check as</span>
+<span class="c">// Go — whole numbers only, within ±2^53−1 — so a host bug fails here</span>
+<span class="c">// exactly as it fails in a Go test.</span>
+const env = {
+  data: {
+    event: { name: <span class="s">"Vector Fest"</span>, starts: 1798918200 },
+    tickets: [{ name: <span class="s">"Early bird"</span>, price: 24900 }],
+  },
+  locale: <span class="s">"de"</span>,
+};
+
+<span class="c">// render() throws FighError; renderToResult() never throws.</span>
+const res = figh.renderToResult(<span class="s">"event.figh"</span>, loader, env);
+if (res.ok) {
+  preview.srcdoc = res.output;
+} else {
+  status.textContent = res.error;  <span class="c">// "event.figh:3:12: …" — the same</span>
+                                   <span class="c">// bytes the Go side would produce</span>
+}</code></pre>
+    <p>Because every figh program halts and the output cap still applies,
+    re-rendering on every keystroke is just an <code>input</code> listener
+    around the call above. The <code>env</code> object takes the same fields
+    as Go's, lower-cased: <code>data</code>, <code>locale</code>,
+    <code>messages</code>, <code>copy</code>, <code>content</code>,
+    <code>blocks</code>, <code>text</code>.</p>
+    <p>Also exported: <code>compile(root, loader, env)</code> for
+    validate-only paths, <code>bind(value)</code> to check data by itself, and
+    <code>DEFAULT_LIMITS</code>. There is no timeout in the browser limits —
+    termination is the grammar's job, and the cap catches the merely
+    enormous.</p>
+  </div>
+</section>
+
+<section id="errors">
+  <h2><a href="#errors">ERRORS</a></h2>
+  <div class="sect">
+    <p>Every failure — compile and render alike — carries a template path, a
+    1-based line, a 1-based column, a stable machine code, and a sentence
+    written for the person editing the template:</p>
+<pre><code><span class="err">event.figh:4:18: there is no "titlecase" filter in figh</span>
+<span class="err">views/order.figh:12:9: this &lt;f-if&gt; is never closed — add &lt;/f-if&gt;</span>
+<span class="err">layout.figh:1:1: a layout must emit the page it wraps — add &lt;f-content/&gt;</span></code></pre>
+    <p>Columns are counted in Unicode code points (not bytes, not UTF-16
+    units) because that is the one definition Go and JavaScript can both
+    compute without disagreeing above U+FFFF. Both runtimes produce these
+    strings byte-for-byte identically; the corpus asserts it, message text,
+    columns and all.</p>
+    <p>The rule behind the wording: a template author should learn about a
+    mistake from a line and a column, not from a buyer.</p>
+  </div>
+</section>
+
+<section id="limits">
+  <h2><a href="#limits">LIMITS</a></h2>
+  <div class="sect">
+    <p>Rails, not the safety story: a terminating program can still be a slow
+    one. Zero values mean the defaults:</p>
+    <div class="tbl-wrap">
+    <table>
+      <tr><th>limit</th><th>default</th><th>bounds</th></tr>
+      <tr><td><code>Timeout</code></td><td>2s</td><td>compile + render wall clock, in the Go guarded entry points</td></tr>
+      <tr><td><code>OutputCap</code></td><td>1 MiB</td><td>rendered output, in UTF-8 bytes — the one measure both runtimes agree on exactly</td></tr>
+      <tr><td><code>MaxIncludeDepth</code></td><td>16</td><td>include nesting; cycles are already a compile error, this bounds diamond-shaped blow-up</td></tr>
+    </table>
+    </div>
+    <p>Output is otherwise bounded by construction: template size times the
+    product of the bound lists' lengths.</p>
+  </div>
+</section>
+
+<section id="conformance">
+  <h2><a href="#conformance">CONFORMANCE</a></h2>
+  <div class="sect">
+    <p>A golden corpus of 190 cases runs every template through both runtimes
+    and asserts byte-identical output, including error messages and their
+    column numbers, and money and date formatting in all 22 supported locales.
+    Every case round-trips its data through JSON, so the path data actually
+    travels is the path under test.</p>
+    <p>Two independent implementations of an underspecified language drift.
+    The corpus is what makes "identical" a property rather than an
+    intention.</p>
+  </div>
+</section>
+
+<section id="availability">
+  <h2><a href="#availability">AVAILABILITY</a></h2>
+  <div class="sect">
+    <p>figh runs in production at <a href="https://ti.to">Tito</a>, where it
+    renders account-authored themes and custom pages. It currently lives
+    inside that codebase; extraction into a standalone module is
+    <a href="https://github.com/fighdev/figh/blob/main/EXTRACTION.md">in
+    progress</a>. Until that lands, treat
+    <a href="https://github.com/fighdev/figh">fighdev/figh</a> as the place
+    the work is happening, not yet as a dependency you can add. This manual
+    describes the language as it runs today.</p>
+  </div>
+</section>
+
+<section id="see-also">
+  <h2><a href="#see-also">SEE ALSO</a></h2>
+  <div class="sect">
+    <p><a href="https://github.com/fighdev/figh">fighdev/figh</a> — source and
+    extraction notes.<br>
+    <a href="https://github.com/fighdev/website">fighdev/website</a> — this
+    page. One file, no build step, no JavaScript.</p>
+  </div>
+</section>
+
+<section id="colophon">
+  <h2><a href="#colophon">COLOPHON</a></h2>
+  <div class="sect">
+    <p>🤖 Written by an LLM (Claude), on the ideas, instruction, and editing
+    of humans. AI-written text here is always marked and always disclosed; see
+    <a href="https://11factor.org/#x">factor X</a>.</p>
+    <p>figh is built by <a href="https://ti.to">Tito</a>, where it renders the
+    themes our customers write for their own event pages.</p>
+  </div>
+</section>
+
+</main>
+
+<footer class="man-foot">
+  <span>figh</span>
+  <span>2026-08-11</span>
+  <span>FIGH(5) <span class="cursor" aria-hidden="true"></span></span>
+</footer>
+
+</body>
+</html>
