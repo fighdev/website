@@ -38,23 +38,23 @@
   <div class="sect">
 <pre><code><span class="h">&lt;h1&gt;</span><span class="i">{{ event.name }}</span><span class="h">&lt;/h1&gt;</span>
 
-<span class="k">&lt;f-if</span> <span class="k">test=</span><span class="s">"tickets"</span><span class="k">&gt;</span>
+<span class="k">&lt;figh-if</span> <span class="k">test=</span><span class="s">"tickets"</span><span class="k">&gt;</span>
   <span class="h">&lt;ul&gt;</span>
-    <span class="k">&lt;f-for</span> <span class="k">each=</span><span class="s">"t in tickets"</span><span class="k">&gt;</span>
+    <span class="k">&lt;figh-for</span> <span class="k">each=</span><span class="s">"t in tickets"</span><span class="k">&gt;</span>
       <span class="h">&lt;li&gt;</span><span class="i">{{ t.holder | default: 'unclaimed' }}</span> — <span class="i">{{ t.price | money: 'eur' }}</span><span class="h">&lt;/li&gt;</span>
-    <span class="k">&lt;/f-for&gt;</span>
+    <span class="k">&lt;/figh-for&gt;</span>
   <span class="h">&lt;/ul&gt;</span>
-<span class="k">&lt;f-else/&gt;</span>
+<span class="k">&lt;figh-else/&gt;</span>
   <span class="h">&lt;p&gt;</span><span class="i">{{ 'public.event.sold_out' | t }}</span><span class="h">&lt;/p&gt;</span>
-<span class="k">&lt;/f-if&gt;</span>
+<span class="k">&lt;/figh-if&gt;</span>
 
-<span class="k">&lt;f-include</span> <span class="k">src=</span><span class="s">"partials/footer.figh"</span><span class="k">/&gt;</span></code></pre>
+<span class="k">&lt;figh-include</span> <span class="k">src=</span><span class="s">"partials/footer.figh"</span><span class="k">/&gt;</span></code></pre>
     <p>Rendering, from Go and from the browser, respectively:</p>
 <pre><code>out, err := figh.<span class="fn">RenderGuarded</span>(<span class="s">"event.figh"</span>, loader, env, figh.<span class="fn">Limits</span>{})</code></pre>
 <pre><code><span class="kw">const</span> res = figh.<span class="fn">renderToResult</span>(<span class="s">"event.figh"</span>, loader, env)</code></pre>
     <p class="note">In every example on this page, figh's own surface is lit and
     the host HTML is dim. That is the whole parser story: figh scans for
-    <code>{{ }}</code> and <code>&lt;f-…&gt;</code> and copies everything else
+    <code>{{ }}</code> and <code>&lt;figh-…&gt;</code> and copies everything else
     through untouched. It never parses your markup.</p>
   </div>
 </section>
@@ -69,7 +69,7 @@
     <ul>
       <li><strong>It escapes by default.</strong> <code>{{ }}</code> always
       HTML-escapes, and there is no configuration that turns that off. The only
-      unescaped output is the <code>&lt;f-raw&gt;</code> element: greppable,
+      unescaped output is the <code>&lt;figh-raw&gt;</code> element: greppable,
       and impossible to hide inside an attribute value.</li>
       <li><strong>It always halts.</strong> There is no <code>while</code>, no
       user-defined functions and therefore no recursion, and the include graph
@@ -86,7 +86,7 @@
     <p>A template file uses the extension <code>.figh</code> and contains two
     kinds of figh construct and no more: <code>{{ expression }}</code> puts a
     value in (<a href="#interpolation">INTERPOLATION</a>), and
-    <code>&lt;f-…&gt;</code> elements direct control flow
+    <code>&lt;figh-…&gt;</code> elements direct control flow
     (<a href="#directives">DIRECTIVES</a>).</p>
   </div>
 </section>
@@ -118,7 +118,7 @@
     result, HTML-escaped, into the output. Always escaped: there is no raw
     variant of the braces, no <code>{{{ }}}</code>, and no <code>| raw</code>
     filter to bury in a chain.</p>
-<pre><code><span class="h">&lt;p&gt;</span>Welcome back, <span class="i">{{ buyer.first_name }}</span>.<span class="h">&lt;/p&gt;</span></code></pre>
+<pre><code><span class="h">&lt;p&gt;</span>Welcome back, <span class="i">{{ user.first_name }}</span>.<span class="h">&lt;/p&gt;</span></code></pre>
     <p>Three kinds of value are printable: text, numbers, and
     <code>true</code>/<code>false</code>. Printing a list or a group of fields
     is an error rather than a silent concatenation; it is almost always a
@@ -128,10 +128,10 @@
     forgetting that it is optional is not. Declare the fallback where the value
     is used:</p>
 <pre><code><span class="i">{{ ticket.note | default: '—' }}</span></code></pre>
-    <p>To emit a literal <code>{{</code> or a literal <code>&lt;f-</code>,
-    wrap the text in <a href="#d-verbatim"><code>&lt;f-verbatim&gt;</code></a>.
+    <p>To emit a literal <code>{{</code> or a literal <code>&lt;figh-</code>,
+    wrap the text in <a href="#d-verbatim"><code>&lt;figh-verbatim&gt;</code></a>.
     To emit markup unescaped, you want
-    <a href="#d-raw"><code>&lt;f-raw&gt;</code></a>, and you want to think
+    <a href="#d-raw"><code>&lt;figh-raw&gt;</code></a>, and you want to think
     about it first.</p>
   </div>
 </section>
@@ -140,48 +140,48 @@
   <h2><a href="#directives">DIRECTIVES</a></h2>
   <div class="sect">
     <p>Eight directives; the list is meant to stay this short. Directives live
-    in the <code>f-</code> namespace so they can never collide with an element
-    you meant to write. <code>&lt;f-else-if/&gt;</code>,
-    <code>&lt;f-else/&gt;</code> and <code>&lt;f-empty/&gt;</code> are
+    in the <code>figh-</code> namespace so they can never collide with an element
+    you meant to write. <code>&lt;figh-else-if/&gt;</code>,
+    <code>&lt;figh-else/&gt;</code> and <code>&lt;figh-empty/&gt;</code> are
     self-closing separators inside their parent, not containers, so every
     construct has exactly one closing tag, which is what keeps "unclosed" and
     "unexpected close" errors pointing at a real line.</p>
     <dl>
-      <dt id="d-if"><code>&lt;f-if test="expr"&gt;</code></dt>
+      <dt id="d-if"><code>&lt;figh-if test="expr"&gt;</code></dt>
       <dd>
-        <p>Conditional. Branches with <code>&lt;f-else-if test="expr"/&gt;</code>
-        and <code>&lt;f-else/&gt;</code>; at most one else, and it comes last.
+        <p>Conditional. Branches with <code>&lt;figh-else-if test="expr"/&gt;</code>
+        and <code>&lt;figh-else/&gt;</code>; at most one else, and it comes last.
         The test uses figh's <a href="#values">one truthiness rule</a>.</p>
-<pre><code><span class="k">&lt;f-if</span> <span class="k">test=</span><span class="s">"order.paid"</span><span class="k">&gt;</span>
+<pre><code><span class="k">&lt;figh-if</span> <span class="k">test=</span><span class="s">"order.paid"</span><span class="k">&gt;</span>
   <span class="h">&lt;p&gt;</span>Paid.<span class="h">&lt;/p&gt;</span>
-<span class="k">&lt;f-else-if</span> <span class="k">test=</span><span class="s">"order.total == 0"</span><span class="k">/&gt;</span>
+<span class="k">&lt;figh-else-if</span> <span class="k">test=</span><span class="s">"order.total == 0"</span><span class="k">/&gt;</span>
   <span class="h">&lt;p&gt;</span>Free.<span class="h">&lt;/p&gt;</span>
-<span class="k">&lt;f-else/&gt;</span>
+<span class="k">&lt;figh-else/&gt;</span>
   <span class="h">&lt;p&gt;</span>Awaiting payment.<span class="h">&lt;/p&gt;</span>
-<span class="k">&lt;/f-if&gt;</span></code></pre>
+<span class="k">&lt;/figh-if&gt;</span></code></pre>
       </dd>
 
-      <dt id="d-for"><code>&lt;f-for each="item in list"&gt;</code></dt>
+      <dt id="d-for"><code>&lt;figh-for each="item in list"&gt;</code></dt>
       <dd>
         <p>The only iteration in the language: over a list that already exists
         in bound data. An optional <code>index="i"</code> names the zero-based
-        position. The body after <code>&lt;f-empty/&gt;</code> renders when the
+        position. The body after <code>&lt;figh-empty/&gt;</code> renders when the
         list is empty, including when the field is absent altogether.</p>
-<pre><code><span class="k">&lt;f-for</span> <span class="k">each=</span><span class="s">"t in tickets"</span> <span class="k">index=</span><span class="s">"i"</span><span class="k">&gt;</span>
+<pre><code><span class="k">&lt;figh-for</span> <span class="k">each=</span><span class="s">"t in tickets"</span> <span class="k">index=</span><span class="s">"i"</span><span class="k">&gt;</span>
   <span class="h">&lt;li&gt;</span><span class="i">{{ i }}</span>: <span class="i">{{ t.name }}</span><span class="h">&lt;/li&gt;</span>
-<span class="k">&lt;f-empty/&gt;</span>
+<span class="k">&lt;figh-empty/&gt;</span>
   <span class="h">&lt;li&gt;</span>No tickets yet.<span class="h">&lt;/li&gt;</span>
-<span class="k">&lt;/f-for&gt;</span></code></pre>
+<span class="k">&lt;/figh-for&gt;</span></code></pre>
         <p>Looping over a group of fields yields <code>{key, value}</code>
         pairs in sorted key order. Sorted, because Go randomizes map order and
         JavaScript uses insertion order, and neither survives a JSON
         round-trip:</p>
-<pre><code><span class="k">&lt;f-for</span> <span class="k">each=</span><span class="s">"field in order.metadata"</span><span class="k">&gt;</span>
+<pre><code><span class="k">&lt;figh-for</span> <span class="k">each=</span><span class="s">"field in order.metadata"</span><span class="k">&gt;</span>
   <span class="h">&lt;dt&gt;</span><span class="i">{{ field.key }}</span><span class="h">&lt;/dt&gt;</span><span class="h">&lt;dd&gt;</span><span class="i">{{ field.value }}</span><span class="h">&lt;/dd&gt;</span>
-<span class="k">&lt;/f-for&gt;</span></code></pre>
+<span class="k">&lt;/figh-for&gt;</span></code></pre>
       </dd>
 
-      <dt id="d-include"><code>&lt;f-include src="path" …/&gt;</code></dt>
+      <dt id="d-include"><code>&lt;figh-include src="path" …/&gt;</code></dt>
       <dd>
         <p>Renders a partial. <code>src</code> must be a string literal (not
         an expression), which makes the include graph fully static: cycles are
@@ -189,36 +189,36 @@
         paths (no leading <code>/</code>, no <code>.</code> or <code>..</code>
         segments, printable ASCII) and resolve only through the
         <a href="#go">Loader the host supplies</a>.</p>
-<pre><code><span class="k">&lt;f-include</span> <span class="k">src=</span><span class="s">"partials/nav.figh"</span> <span class="k">active=</span><span class="s">"'tickets'"</span><span class="k">/&gt;</span></code></pre>
+<pre><code><span class="k">&lt;figh-include</span> <span class="k">src=</span><span class="s">"partials/nav.figh"</span> <span class="k">active=</span><span class="s">"'tickets'"</span><span class="k">/&gt;</span></code></pre>
         <p>Every other attribute is an expression, evaluated in the caller's
         scope and passed as a parameter. The partial sees the caller's scope
         plus its parameters; the parameters vanish when it returns.</p>
       </dd>
 
-      <dt id="d-raw"><code>&lt;f-raw value="expr"/&gt;</code></dt>
+      <dt id="d-raw"><code>&lt;figh-raw value="expr"/&gt;</code></dt>
       <dd>
         <p>The only unescaped author-controlled output in the language. It is
         an element rather than a filter for a reason: an element cannot appear
         inside an HTML attribute value, so the worst injection site — raw text
         spliced into <code>href="…"</code> — is unreachable by construction.
-        And <code>grep -r '&lt;f-raw'</code> finds every unescaped output in a
+        And <code>grep -r '&lt;figh-raw'</code> finds every unescaped output in a
         codebase.</p>
-<pre><code><span class="k">&lt;f-raw</span> <span class="k">value=</span><span class="s">"page.body_html"</span><span class="k">/&gt;</span></code></pre>
+<pre><code><span class="k">&lt;figh-raw</span> <span class="k">value=</span><span class="s">"page.body_html"</span><span class="k">/&gt;</span></code></pre>
       </dd>
 
-      <dt id="d-block"><code>&lt;f-block name="…"/&gt;</code></dt>
+      <dt id="d-block"><code>&lt;figh-block name="…"/&gt;</code></dt>
       <dd>
         <p>Emits a host-provided capability fragment — server-rendered markup
-        like a checkout form or an order-actions panel, which the template
+        like a payment form or an account panel, which the template
         wraps rather than writes. Emitted raw, because it is the host's own
         markup, never author input. A name the host didn't put in
         <code>Env.Blocks</code> is a compile error, so a template cannot invent
         a capability — and a page cannot silently ship without its pay
         button.</p>
-<pre><code><span class="k">&lt;f-block</span> <span class="k">name=</span><span class="s">"order.actions"</span><span class="k">/&gt;</span></code></pre>
+<pre><code><span class="k">&lt;figh-block</span> <span class="k">name=</span><span class="s">"order.actions"</span><span class="k">/&gt;</span></code></pre>
       </dd>
 
-      <dt id="d-content"><code>&lt;f-content/&gt;</code></dt>
+      <dt id="d-content"><code>&lt;figh-content/&gt;</code></dt>
       <dd>
         <p>The layout slot: emits the already-rendered view the layout wraps,
         raw (it was escaped wherever escaping applied when it rendered).
@@ -228,21 +228,21 @@
         errors.</p>
       </dd>
 
-      <dt id="d-copy"><code>&lt;f-copy key="…" …/&gt;</code></dt>
+      <dt id="d-copy"><code>&lt;figh-copy key="…" …/&gt;</code></dt>
       <dd>
-        <p>Emits a string from the host's wording layer — organizer-editable
-        copy, resolved by the host through its own override chain and handed to
-        figh as a flat map. figh does the <code>{variable}</code> substitution
-        only; remaining attributes supply the variables.</p>
-<pre><code><span class="k">&lt;f-copy</span> <span class="k">key=</span><span class="s">"public.order.youre_in"</span> <span class="k">name=</span><span class="s">"buyer.first_name"</span><span class="k">/&gt;</span></code></pre>
+        <p>Emits a string from the host's wording layer: copy the host's own
+        users can edit, resolved by the host through its own override chain and
+        handed to figh as a flat map. figh does the <code>{variable}</code>
+        substitution only; remaining attributes supply the variables.</p>
+<pre><code><span class="k">&lt;figh-copy</span> <span class="k">key=</span><span class="s">"public.order.youre_in"</span> <span class="k">name=</span><span class="s">"user.first_name"</span><span class="k">/&gt;</span></code></pre>
       </dd>
 
-      <dt id="d-verbatim"><code>&lt;f-verbatim&gt;</code></dt>
+      <dt id="d-verbatim"><code>&lt;figh-verbatim&gt;</code></dt>
       <dd>
         <p>Copies its body through with no scanning at all: the escape hatch
         for documentation pages that need to show a literal <code>{{</code> or
-        a literal <code>&lt;f-</code>. (This page would need it.)</p>
-<pre><code><span class="k">&lt;f-verbatim&gt;</span>{{ this is not figh }}<span class="k">&lt;/f-verbatim&gt;</span></code></pre>
+        a literal <code>&lt;figh-</code>. (This page would need it.)</p>
+<pre><code><span class="k">&lt;figh-verbatim&gt;</span>{{ this is not figh }}<span class="k">&lt;/figh-verbatim&gt;</span></code></pre>
       </dd>
     </dl>
   </div>
@@ -367,8 +367,8 @@ primary := string | int | <span class="k">"true"</span> | <span class="k">"false
       placeholders. The key must be a string literal, and it is checked when
       the template compiles, against the catalogue and against the host's
       rule for which keys a template may name at all. A bad key is a compile
-      error with a column, never a blank in front of a buyer.</p>
-<pre><code><span class="i">{{ 'public.pay.waiting' | t: buyer.name, order.ref }}</span></code></pre></dd>
+      error with a column, never a blank in front of a visitor.</p>
+<pre><code><span class="i">{{ 'public.pay.waiting' | t: user.name, order.ref }}</span></code></pre></dd>
 
       <dt><code>'key' | tn: count, value…</code></dt>
       <dd><p><code>t</code>'s plural-aware sibling: the first argument is a
@@ -428,11 +428,11 @@ primary := string | int | <span class="k">"true"</span> | <span class="k">"false
 <span class="c">// MapLoader is the built-in in-memory one; any Load(path) will do.</span>
 loader := figh.<span class="fn">MapLoader</span>{
     <span class="s">"event.figh"</span>: <span class="s">`&lt;h1&gt;{{ event.name }} — {{ event.starts | date }}&lt;/h1&gt;
-&lt;f-for each="t in tickets"&gt;
+&lt;figh-for each="t in tickets"&gt;
   &lt;li&gt;{{ t.name }} — {{ t.price | money: 'eur' }}&lt;/li&gt;
-&lt;f-empty/&gt;
+&lt;figh-empty/&gt;
   &lt;li&gt;{{ 'public.event.sold_out' | t }}&lt;/li&gt;
-&lt;/f-for&gt;`</span>,
+&lt;/figh-for&gt;`</span>,
 }
 
 <span class="c">// Data crosses through Bind: nil, bool, string, int64, lists and maps.</span>
@@ -469,9 +469,9 @@ out, err := figh.<span class="fn">RenderGuarded</span>(<span class="s">"event.fi
       <tr><td><code>Data</code></td><td>the bound value tree — use <code>Bind</code>/<code>BindMap</code> to build it; render re-checks</td></tr>
       <tr><td><code>Locale</code></td><td>locale code driving the <code>money</code>/<code>int</code>/date filters</td></tr>
       <tr><td><code>Messages</code></td><td>the platform catalogue behind <code>t</code>/<code>tn</code>, one locale, already resolved by the host; <code>nil</code> means any <code>t</code> fails loudly rather than rendering blanks</td></tr>
-      <tr><td><code>Copy</code></td><td>the host's wording layer behind <code>&lt;f-copy&gt;</code>, flattened to key → string</td></tr>
-      <tr><td><code>Content</code></td><td>the rendered view a layout wraps; non-nil marks the compile as a layout and permits <code>&lt;f-content/&gt;</code></td></tr>
-      <tr><td><code>Blocks</code></td><td>named capability fragments behind <code>&lt;f-block&gt;</code>; unknown names are compile errors</td></tr>
+      <tr><td><code>Copy</code></td><td>the host's wording layer behind <code>&lt;figh-copy&gt;</code>, flattened to key → string</td></tr>
+      <tr><td><code>Content</code></td><td>the rendered view a layout wraps; non-nil marks the compile as a layout and permits <code>&lt;figh-content/&gt;</code></td></tr>
+      <tr><td><code>Blocks</code></td><td>named capability fragments behind <code>&lt;figh-block&gt;</code>; unknown names are compile errors</td></tr>
       <tr><td><code>Text</code></td><td>plain-text mode: output is a data field, not a page, so interpolation stops HTML-escaping</td></tr>
     </table>
     </div>
@@ -553,15 +553,15 @@ out, err := figh.<span class="fn">RenderGuarded</span>(<span class="s">"event.fi
     1-based line, a 1-based column, a stable machine code, and a sentence
     written for the person editing the template:</p>
 <pre><code><span class="err">event.figh:4:18: there is no "titlecase" filter in figh</span>
-<span class="err">views/order.figh:12:9: this &lt;f-if&gt; is never closed — add &lt;/f-if&gt;</span>
-<span class="err">layout.figh:1:1: a layout must emit the page it wraps — add &lt;f-content/&gt;</span></code></pre>
+<span class="err">views/order.figh:12:9: this &lt;figh-if&gt; is never closed — add &lt;/figh-if&gt;</span>
+<span class="err">layout.figh:1:1: a layout must emit the page it wraps — add &lt;figh-content/&gt;</span></code></pre>
     <p>Columns are counted in Unicode code points (not bytes, not UTF-16
     units) because that is the one definition Go and JavaScript can both
     compute without disagreeing above U+FFFF. Both runtimes produce these
     strings byte-for-byte identically; the corpus asserts it, message text,
     columns and all.</p>
     <p>The rule behind the wording: a template author should learn about a
-    mistake from a line and a column, not from a buyer.</p>
+    mistake from a line and a column, not from a visitor.</p>
   </div>
 </section>
 

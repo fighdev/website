@@ -60,19 +60,19 @@ the finish review, the verdict, and DESIGN.md.
     know —</p>
 <pre><code><span class="h">&lt;h1&gt;</span><span class="i">{{ event.name }}</span><span class="h">&lt;/h1&gt;</span>
 
-<span class="k">&lt;f-if</span> <span class="k">test=</span><span class="s">"tickets"</span><span class="k">&gt;</span>
+<span class="k">&lt;figh-if</span> <span class="k">test=</span><span class="s">"tickets"</span><span class="k">&gt;</span>
   <span class="h">&lt;ul&gt;</span>
-    <span class="k">&lt;f-for</span> <span class="k">each=</span><span class="s">"t in tickets"</span><span class="k">&gt;</span>
+    <span class="k">&lt;figh-for</span> <span class="k">each=</span><span class="s">"t in tickets"</span><span class="k">&gt;</span>
       <span class="h">&lt;li&gt;</span><span class="i">{{ t.holder | default: 'unclaimed' }}</span>
           — <span class="i">{{ t.price | money: 'eur' }}</span><span class="h">&lt;/li&gt;</span>
-    <span class="k">&lt;/f-for&gt;</span>
+    <span class="k">&lt;/figh-for&gt;</span>
   <span class="h">&lt;/ul&gt;</span>
-<span class="k">&lt;f-else/&gt;</span>
+<span class="k">&lt;figh-else/&gt;</span>
   <span class="h">&lt;p&gt;</span><span class="i">{{ 'public.event.sold_out' | t }}</span><span class="h">&lt;/p&gt;</span>
-<span class="k">&lt;/f-if&gt;</span></code></pre>
+<span class="k">&lt;/figh-if&gt;</span></code></pre>
     <p class="note">figh's own surface is lit; the host HTML is dim. That is
     the whole parser story: figh scans for <code>{{ }}</code> and
-    <code>&lt;f-…&gt;</code> and copies everything else through untouched. It
+    <code>&lt;figh-…&gt;</code> and copies everything else through untouched. It
     never parses your markup.</p>
   </div>
 </section>
